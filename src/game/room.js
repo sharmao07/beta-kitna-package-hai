@@ -734,9 +734,19 @@ export function buildRoom(scene) {
     root.add(g);
   };
 
+  const photoLoader = new THREE.TextureLoader();
+  const loadPhoto = (url, fallback) => {
+    const tex = photoLoader.load(url, (loaded) => {
+      loaded.colorSpace = THREE.SRGBColorSpace;
+      loaded.anisotropy = 4;
+    });
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex || fallback();
+  };
+
   addFramed(certificateTexture(), 5.35, 2.12, -3.12, 1.3, 0.94, -Math.PI / 2, 0x6b4a1f, 0.085);
-  addFramed(familyPhotoTexture(), 5.35, 2.12, -1.55, 1.2, 0.86, -Math.PI / 2, 0x2e1c14, 0.075);
-  addFramed(awardTexture(), 5.35, 2.1, 0.05, 1.15, 0.83, -Math.PI / 2, 0x5b3a1c, 0.075);
+  addFramed(loadPhoto('/memes/cat-sharma.jpg', familyPhotoTexture), 5.35, 2.12, -1.55, 1.2, 0.86, -Math.PI / 2, 0x2e1c14, 0.075);
+  addFramed(loadPhoto('/memes/cat-package.jpg', awardTexture), 5.35, 2.1, 0.05, 1.15, 0.83, -Math.PI / 2, 0x5b3a1c, 0.075);
 
   // Clock on right wall
   {
