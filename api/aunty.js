@@ -113,7 +113,7 @@ async function callOpenAICompatible(cfg, prompt) {
     Authorization: `Bearer ${cfg.apiKey}`,
   };
   if (cfg.type === 'openrouter') {
-    headers['HTTP-Referer'] = 'https://larpathon1.devpost.com/';
+    headers['HTTP-Referer'] = 'https://beta-kitna-package-hai.vercel.app/';
     headers['X-Title'] = 'Beta, Kitna Package Hai?';
   }
 

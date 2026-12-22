@@ -366,7 +366,7 @@ The built game was also verified end-to-end in headed Chrome via Playwright agai
 # from inside beta-kitna-package-hai/
 git init -b main
 git add .
-git commit -m "Beta, Kitna Package Hai? — LARPATHON 2026 submission"
+git commit -m "Beta, Kitna Package Hai?"
 gh repo create beta-kitna-package-hai --public --source=. --push
 # or: git remote add origin <url> && git push -u origin main
 ```
@@ -397,5 +397,3 @@ gh repo create beta-kitna-package-hai --public --source=. --push
 ## License
 
 MIT — see [LICENSE](LICENSE).
-
-Built for **LARPATHON 2026**.

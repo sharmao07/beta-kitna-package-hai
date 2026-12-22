@@ -15,13 +15,12 @@
     "voices": "npm run voices:export && npm run voices:render"
   },
   "keywords": [
-    "larpathon",
     "threejs",
     "game",
     "ai",
     "vite"
   ],
-  "author": "LARPATHON 2026 submission",
+  "author": "Beta, Kitna Package Hai?",
   "license": "MIT",
   "engines": {
     "node": ">=20"
