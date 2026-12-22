@@ -14,14 +14,14 @@
       property="og:description"
       content="A first-person family-function survival game. 4 interrogators, 1 ally, 1 very good dog. Can you survive until dinner?"
     />
-    <meta property="og:image" content="/og-cover.jpg" />
+    <meta property="og:image" content="https://beta-kitna-package-hai.vercel.app/og-cover.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Beta, Kitna Package Hai?" />
     <meta
       name="twitter:description"
       content="A first-person family-function survival game. Protect your social battery until dinner — and maybe form one warm bond."
     />
-    <meta name="twitter:image" content="/og-cover.jpg" />
+    <meta name="twitter:image" content="https://beta-kitna-package-hai.vercel.app/og-cover.jpg" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Beta, Kitna Package Hai? — A Family Function Survival Game</title>
   </head>
@@ -255,6 +255,24 @@
                 You’re at the family function. Meera Aunty wants your package. Shaadi Uncle wants your wedding date. Sharma Ji wants you to be his son.
                 Walk the room, talk your way out, and protect your social battery until the dinner bell rings.
               </p>
+              <div id="mode-picker" class="mode-picker" role="radiogroup" aria-label="Choose game mode">
+                <button class="mode-card is-active" type="button" data-mode="classic" aria-checked="true" role="radio">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16M6 11v7a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-7M8 7a4 4 0 0 1 8 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  <span class="mode-card__kicker">3:30 · 1 BOND</span>
+                  <strong>Family Dinner</strong>
+                </button>
+                <button class="mode-card" type="button" data-mode="chaos" aria-checked="false" role="radio">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13H11l-1 9 8.5-11H12l1-9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                  <span class="mode-card__kicker">2:30 · 2 BONDS</span>
+                  <strong>Shaadi Chaos</strong>
+                </button>
+                <button class="mode-card" type="button" data-mode="daily" aria-checked="false" role="radio">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 3v4M8 3v4M3 10h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  <span class="mode-card__kicker" id="daily-mode-kicker">TODAY’S TWIST</span>
+                  <strong>Daily Function</strong>
+                </button>
+              </div>
+              <p id="mode-note" class="mode-note">Classic function. Cool the room, build one warm bond, make it to dinner.</p>
               <div class="menu__cta">
                 <button id="start-btn" class="btn btn--primary btn--large" type="button">
                   Enter the function

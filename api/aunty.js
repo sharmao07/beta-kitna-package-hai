@@ -220,6 +220,15 @@ function sanitiseRequest(body = {}) {
     .slice(-6)
     .map((entry) => ({ role: entry.role, text: entry.text.slice(0, 220) }));
 
+  const gossip = (Array.isArray(rawState.gossip) ? rawState.gossip : [])
+    .filter((entry) => entry && typeof entry.summary === 'string')
+    .slice(-4)
+    .map((entry) => ({
+      npcId: NPCS[entry.npcId] ? entry.npcId : null,
+      kind: String(entry.kind || 'note').slice(0, 24),
+      summary: String(entry.summary).slice(0, 120),
+    }));
+
   return {
     npcId,
     userText,
@@ -229,6 +238,7 @@ function sanitiseRequest(body = {}) {
       npc: { interest, trust },
       interests,
       recentIntents,
+      gossip,
       turn: clamp(Number(rawState.turn) || 0, 0, 100),
     },
     history,

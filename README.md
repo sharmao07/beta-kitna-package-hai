@@ -174,7 +174,7 @@ Every run ends with a shareable result card, your strongest trust, bonds, cooled
 | Step away from dialogue | `Esc` | "Step away" |
 | Start from menu | `Enter` | Tap the button |
 
-Also included: generated ambient score that switches to a calmer balcony mode, procedural voice "mumble" for relatives, mute and voice toggles, reduced-motion support, and a low-power mode (bloom off) on phones.
+Also included: a generated ambient score that switches to a calmer balcony mode, **Chotu-TTS v0.3 voice-over for all 114 fixed dialogue lines**, browser speech for newly generated lines, mute and voice toggles, reduced-motion support, and a low-power mode (bloom off) on phones.
 
 ---
 
@@ -240,12 +240,42 @@ The browser applies a second clamp and never trusts the network for phase change
 
 **Offline is not a stub.** Without any key, every mechanic — memory of recent turns, repetition fatigue, bond-forming, distractions, the swarm, endings — works identically; only the wording is scripted. The UI never pretends the offline engine is a live model.
 
+### Voice-over: Chotu-TTS v0.3
+
+Every fixed opening, resolved/re-engagement line and offline-comedy reply is spoken with a pre-rendered **Chotu-TTS v0.3** clip — **114 unique lines**, served locally as 24 kHz mono MP3s (about **4.6 MB** total). The dialogue text is unchanged. Each relative has a distinct voice and cadence:
+
+| Relative | Chotu voice | Speed |
+| --- | --- | --- |
+| Meera | `af_bella` | 0.97 |
+| Rajesh | `am_fenrir` | 0.95 |
+| Sharma Ji | `bm_lewis` | 0.97 |
+| Sushma | `af_heart` | 0.94 |
+| Riya | `af_nicole` | 1.05 |
+
+The requested model reference is the [Chotu-TTS v0.3 GGUF port by estebanstifli](https://huggingface.co/estebanstifli/Chotu-TTS-v0.3-GGUF). That GGUF targets native `audio.cpp` and has no browser runtime, so the clips were rendered ahead of time with the official **ONNX backend** from [KingNish/Chotu-TTS-v0.3](https://huggingface.co/KingNish/Chotu-TTS-v0.3), using the same checkpoint and embedded voice vectors. No TTS service, Python runtime or model download is needed when playing or deploying the game.
+
+Clips are fetched lazily, decoded and cached per relative, routed through the existing master/speech volume controls, and their measured durations drive the facial talking animation. A newly generated live-LLM reply — or any fixed line whose clip is unavailable — falls back honestly to the browser's `speechSynthesis`; if that is unavailable, the existing procedural mumble remains as a final fallback.
+
+To regenerate the clips after editing canonical dialogue (optional; the rendered clips are already committed):
+
+```bash
+python3 -m venv .venv-voices
+. .venv-voices/bin/activate
+pip install "chotu-tts[onnx]"
+# ffmpeg with libmp3lame must also be on PATH.
+# macOS python.org builds may need: export SSL_CERT_FILE=/etc/ssl/cert.pem
+npm run voices
+```
+
+`npm run voices:export` refreshes `scripts/voice-lines.json`; `npm run voices:render` writes the MP3s and `public/voices/manifest.json`. Chotu-TTS is English-only, so its Hinglish pronunciation is stylised rather than a native Hindi voice; the on-screen dialogue remains the canonical text.
+
 ### Gameplay systems
 
 - **State machine**: `menu → playing ⇄ dialogue → ended` with a `paused` overlay that freezes the timer, dialogue, fake call, and movement.
 - **AI relatives with memory**: each relative keeps conversation history, recent intents, mood, and latched bond state. Resolved relatives use different openings when you come back.
 - **First-person shell**: Three.js scene with a hand-built low-poly living room and walkable balcony, colliders, a conversation camera that glides into a framed two-shot, expressive faces (`neutral / warm / suspicious / delighted / offended`), shadow maps, and a restrained bloom pass that turns off on low-power devices.
-- **Procedural everything else**: characters, textures, rangoli, string lights, city skyline and the music/SFX are generated in code — there are no binary art or audio assets to download.
+- **Upgraded procedural cast**: lathed A-line sarees/kurtas/hoodies, curved pallu cloth with gold borders, layered eyes and lips, natural hairlines, continuous moustaches, two-joint arms, hands, jewellery, character-specific footwear, and Brownie's collar/tag — all geometry generated in code.
+- **Procedural environment and score**: textures, rangoli, string lights, city skyline and music/SFX are generated in code. The only binary assets are the small pre-rendered Chotu voice clips, fonts and social/favicon images.
 
 ---
 

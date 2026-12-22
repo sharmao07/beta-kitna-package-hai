@@ -3,7 +3,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { GAME, INITIAL_INTERESTS, INITIAL_TRUST, AI_BADGE } from './config.js';
+import { GAME, INITIAL_INTERESTS, INITIAL_TRUST, AI_BADGE, getModeRules, getTodayKey } from './config.js';
 import { ROOM, NPC_POSITIONS, DOG_POSITION, buildRoom, isWalkable } from './room.js';
 import {
   createRelative,
@@ -23,6 +23,8 @@ const clamp = UI.clamp;
 
 const PREFS_KEY = 'bkp-prefs-v1';
 const BEST_KEY = 'bkp-best-v1';
+const BADGES_KEY = 'bkp-badges-v1';
+const DAILY_KEY = 'bkp-daily-v1';
 const START_MOODS = { meera: 'suspicious', rajesh: 'delighted', sharma: 'delighted', sushma: 'warm', riya: 'warm' };
 const TURN_MOODS = {
   deflect: 'suspicious',
@@ -114,6 +116,9 @@ export class Game {
     this.pendingEndTimer = null;
     this.busyFrame = false;
 
+    this.mode = 'classic';
+    this.activeRules = getModeRules(this.mode);
+    this.roomGossip = [];
     this.resetRun();
   }
 
@@ -305,7 +310,7 @@ export class Game {
     this.applyPrefsToUi();
     this.savePrefs();
     this.audio.click?.();
-    UI.showToast(this.dom['toast-stack'], this.voiceOn ? 'Voice-over <b>on</b>' : 'Voice-over <b>off</b>', {
+    UI.showToast(this.dom['toast-stack'], this.voiceOn ? 'Voice-over <b>on</b> · Chotu-TTS' : 'Voice-over <b>off</b>', {
       kind: 'teal', icon: '♪', duration: 2000,
     });
   }
@@ -346,13 +351,19 @@ export class Game {
   /* ================================================================== */
 
   resetRun() {
-    this.battery = GAME.BATTERY_START;
+    this.activeRules = getModeRules(this.mode || 'classic');
+    const r = this.activeRules;
+    this.battery = r.batteryStart ?? GAME.BATTERY_START;
     this.interests = { ...INITIAL_INTERESTS };
+    for (const id of MAIN_NPC_IDS) {
+      const extra = (r.heatBonus || 0) + (r.npcHeat?.[id] || 0);
+      if (extra) this.interests[id] = clamp(this.interests[id] + extra, 0, Math.max(20, (r.swarmThreshold || GAME.SWARM_THRESHOLD) - 6));
+    }
     this.trust = { ...INITIAL_TRUST };
     this.bonded = Object.fromEntries(ALL_NPC_IDS.map((id) => [id, false]));
-    this.timeLeft = GAME.DURATION;
+    this.timeLeft = r.duration || GAME.DURATION;
     this.elapsed = 0;
-    this.fakeCallUsed = false;
+    this.fakeCallUsed = r.fakeCallAllowed === false;
     this.fakeCall = { active: false, endsAt: 0 };
     this.balconyUsed = false;
     this.samosaUsed = false;
@@ -360,6 +371,7 @@ export class Game {
     this.distractUsed = false;
     this.history = Object.fromEntries(ALL_NPC_IDS.map((id) => [id, []]));
     this.recentIntents = [];
+    this.roomGossip = [];
     this.turnByNpc = Object.fromEntries(ALL_NPC_IDS.map((id) => [id, 0]));
     this.dialogueNpc = null;
     this.dialogueBusy = false;
@@ -550,8 +562,9 @@ export class Game {
   }
 
   renderTimer() {
+    const dur = this.activeRules?.duration || GAME.DURATION;
     if (this.dom['timer-text']) this.dom['timer-text'].textContent = UI.formatTime(this.timeLeft);
-    if (this.dom['timer-fill']) this.dom['timer-fill'].style.transform = `scaleX(${clamp(this.timeLeft / GAME.DURATION, 0, 1)})`;
+    if (this.dom['timer-fill']) this.dom['timer-fill'].style.transform = `scaleX(${clamp(this.timeLeft / dur, 0, 1)})`;
     const card = this.dom['timer-card'];
     if (card) {
       card.classList.toggle('is-warn', this.timeLeft <= 45 && this.timeLeft > 15);
@@ -584,7 +597,9 @@ export class Game {
   renderObjectives() {
     const list = this.dom['objective-list'];
     if (!list) return;
-    const anyBond = MAIN_NPC_IDS.some((id) => this.bonded[id]);
+    const reqBonds = this.activeRules?.requiredBonds || 1;
+    const bondCount = MAIN_NPC_IDS.filter((id) => this.bonded[id]).length;
+    const anyBond = bondCount >= reqBonds;
     const calm = MAIN_NPC_IDS.filter((id) => this.interests[id] < GAME.RESOLVE_INTEREST).length;
     const onBalcony = this.player.x < -5.0;
     const set = (key, { done = false, warn = false, fail = false } = {}) => {
@@ -632,6 +647,30 @@ export class Game {
       this.audio.click?.();
       this.startRun();
     });
+    const modePicker = document.getElementById('mode-picker');
+    if (modePicker) {
+      const dailyRules = getModeRules('daily');
+      const dailyKicker = document.getElementById('daily-mode-kicker');
+      if (dailyKicker && dailyRules.twistLabel) dailyKicker.textContent = dailyRules.twistLabel.toUpperCase();
+      modePicker.addEventListener('click', (event) => {
+        const card = event.target.closest('button[data-mode]');
+        if (!card) return;
+        this.mode = card.dataset.mode;
+        this.activeRules = getModeRules(this.mode);
+        for (const el of modePicker.querySelectorAll('button[data-mode]')) {
+          const active = el.dataset.mode === this.mode;
+          el.classList.toggle('is-active', active);
+          el.setAttribute('aria-checked', String(active));
+        }
+        const note = document.getElementById('mode-note');
+        if (note) {
+          note.textContent = this.mode === 'daily' && this.activeRules.twistDesc
+            ? `Today (${this.activeRules.dateKey}): ${this.activeRules.twistLabel} — ${this.activeRules.twistDesc}`
+            : this.activeRules.desc;
+        }
+        this.audio.click?.();
+      });
+    }
     d['menu-sound-btn']?.addEventListener('click', () => {
       this.audio.unlock?.();
       this.toggleSound();
@@ -1603,7 +1642,16 @@ export class Game {
     const mood = npcId === 'riya' ? 'warm' : resolved ? 'warm' : START_MOODS[npcId] || 'neutral';
     setRelativeMood(model, mood);
     setRelativeTalking(model, 2.0 + opening.length * 0.012);
-    this.audio.speak?.(opening, npc, this.voiceOn && !this.muted);
+    this.audio.prefetchVoice?.(npcId);
+    const openingRun = this.runId;
+    const openingSeq = this.dialogueSeq;
+    Promise.resolve(this.audio.speak?.(opening, npc, this.voiceOn && !this.muted))
+      .then((duration) => {
+        if (!duration) return;
+        if (this.phase !== 'dialogue' || this.dialogueNpc !== npcId || this.runId !== openingRun || this.dialogueSeq !== openingSeq) return;
+        setRelativeTalking(model, duration);
+      })
+      .catch(() => {});
     this.setBubble(npcId, opening, 4200);
 
     this.dom.dialogue?.classList.remove('is-hidden');
@@ -1718,6 +1766,7 @@ export class Game {
         npc: { interest: Math.round(this.interests[npcId]), trust: Math.round(this.trust[npcId]) },
         interests: Object.fromEntries(ALL_NPC_IDS.map((id) => [id, Math.round(this.interests[id])])),
         recentIntents: this.recentIntents.slice(-8).map((entry) => ({ ...entry })),
+        gossip: this.roomGossip.slice(-4).map((entry) => ({ ...entry })),
         turn: this.turnByNpc[npcId] || 0,
       },
       history: priorHistory,
@@ -1878,7 +1927,10 @@ export class Game {
 
     /* 2 — Riya's one-time distraction */
     let distraction = null;
-    if (isRiya && intent === 'ally_distract' && !this.distractUsed) distraction = this.applyDistraction();
+    if (isRiya && intent === 'ally_distract' && !this.distractUsed) {
+      distraction = this.applyDistraction();
+      this.recordGossip('riya', 'distract', 'Riya just pulled off a sudden distraction in the living room.');
+    }
 
     /* 3 — warm bond latches for the rest of the evening */
     let newBond = false;
@@ -1886,20 +1938,32 @@ export class Game {
       this.bonded[npcId] = true;
       newBond = true;
       this.stats.bonds = (this.stats.bonds || 0) + 1;
+      this.recordGossip(npcId, 'bond', `The player just won over ${npc.shortName} warmly.`);
     }
 
     /* 4 — swarm penalty */
+    const swarmAt = this.activeRules?.swarmThreshold || GAME.SWARM_THRESHOLD;
     let swarm = false;
-    if (isMain && this.interests[npcId] >= GAME.SWARM_THRESHOLD && this.elapsed >= this.swarmLockUntil) {
+    if (isMain && this.interests[npcId] >= swarmAt && this.elapsed >= this.swarmLockUntil) {
       swarm = true;
       this.swarmLockUntil = this.elapsed + 1.8;
       this.stats.swarms += 1;
       this.interests[npcId] = GAME.SWARM_INTEREST_RESET;
       for (const id of MAIN_NPC_IDS) {
         if (id === npcId) continue;
-        this.interests[id] = Math.min(GAME.SWARM_THRESHOLD - 1, this.interests[id] + GAME.SWARM_BACKUP_ADD);
+        this.interests[id] = Math.min(swarmAt - 1, this.interests[id] + GAME.SWARM_BACKUP_ADD);
       }
       this.battery = clamp(this.battery - GAME.SWARM_BATTERY_COST, 0, GAME.BATTERY_MAX);
+      this.recordGossip(npcId, 'swarm', `${npc.shortName} called the whole khandaan over to grill the player.`);
+    }
+
+    /* 4b — record juicy cross-relative gossip */
+    if (isMain && intent === 'overshare') {
+      this.recordGossip(npcId, 'overshare', `The player overshared about their package/future to ${npc.shortName}: "${text.slice(0, 60)}"`);
+    } else if (isMain && intent === 'rude') {
+      this.recordGossip(npcId, 'rude', `The player snapped rudely at ${npc.shortName}.`);
+    } else if (isMain && intent === 'boundary' && !newBond) {
+      this.recordGossip(npcId, 'boundary', `The player politely shut down ${npc.shortName}'s questioning.`);
     }
 
     /* 5 — performance + dialogue UI */
@@ -1979,7 +2043,16 @@ export class Game {
     } else {
       this.audio.pop?.();
     }
-    this.audio.speak?.(reply, npc, this.voiceOn && !this.muted);
+    this.audio.prefetchVoice?.(npcId);
+    const replyRun = this.runId;
+    const replySeq = this.dialogueSeq;
+    Promise.resolve(this.audio.speak?.(reply, npc, this.voiceOn && !this.muted))
+      .then((duration) => {
+        if (!duration) return;
+        if (this.phase !== 'dialogue' || this.dialogueNpc !== npcId || this.runId !== replyRun || this.dialogueSeq !== replySeq) return;
+        setRelativeTalking(model, duration);
+      })
+      .catch(() => {});
 
     if (swarm) {
       UI.showToast(
@@ -2115,6 +2188,8 @@ export class Game {
     let subtitle = '';
     let desc = '';
 
+    const reqBonds = this.activeRules?.requiredBonds || 1;
+    const metBondGoal = bondedIds.length >= reqBonds;
     if (reason === 'burnout') {
       tone = 'lose';
       stamp = 'BURNT';
@@ -2130,18 +2205,20 @@ export class Game {
       desc = bondedIds.length
         ? `You had a warm bond waiting inside with ${joinNames(bondNames)} — and you chose the railing. The parathas were finished without you. So were the questions.`
         : 'The parathas were finished without you. So were the questions. The night air is great — but nobody at the table will remember who you are.';
-    } else if (bondedIds.length) {
+    } else if (metBondGoal) {
       tone = 'win';
-      stamp = 'SURVIVED';
-      title = 'You Survived Dinner.';
+      stamp = this.mode === 'chaos' ? 'CHAOS WON' : this.mode === 'daily' ? 'DAILY WON' : 'SURVIVED';
+      title = this.mode === 'chaos' ? 'You Conquered Chaos.' : 'You Survived Dinner.';
       subtitle = `Warm bond secured with ${joinNames(bondNames)}.`;
       desc = `You didn’t just dodge the questions — you actually connected. ${joinNames(bondNames)} will defend you at the next function. Somewhere between the chai and the taunts, a relative became family for real.`;
     } else {
       tone = 'neutral';
       stamp = 'ALMOST';
       title = 'You Survived. Barely.';
-      subtitle = 'You made it to dinner in one piece — but nobody inside is your ride-or-die yet.';
-      desc = `You deflected, dodged and survived until the dinner bell, but you never built a warm bond. Next time, try a genuine compliment or two — trust ${GAME.WARM_TRUST} is the magic number.`;
+      subtitle = reqBonds > 1
+        ? `You made it to dinner, but ${this.activeRules.label} needs ${reqBonds} warm bonds (${bondedIds.length}/${reqBonds}).`
+        : 'You made it to dinner in one piece — but nobody inside is your ride-or-die yet.';
+      desc = `You deflected, dodged and survived until the dinner bell, but you never hit the bond target. Next time, try a genuine compliment or two — trust ${GAME.WARM_TRUST} is the magic number.`;
     }
 
     const set = (id, text) => {
@@ -2179,24 +2256,56 @@ export class Game {
         .join('');
     }
 
-    const score = (tone === 'win' ? 1000 : tone === 'neutral' ? 500 : 100) + battery + bondedIds.length * 60 + calmIds.length * 25;
+    const score = (tone === 'win' ? 1000 : tone === 'neutral' ? 500 : 100) + battery + bondedIds.length * 60 + calmIds.length * 25 + (this.mode === 'chaos' ? 150 : 0);
     const prevBest = readJson(BEST_KEY, null);
     const isBest = !prevBest || score > (Number(prevBest.score) || 0);
     if (isBest) {
-      writeJson(BEST_KEY, { score, tone, title, stamp, battery, bonds: bondedIds.length, calm: calmIds.length, at: Date.now() });
+      writeJson(BEST_KEY, { score, tone, title, stamp, battery, bonds: bondedIds.length, calm: calmIds.length, mode: this.mode, at: Date.now() });
     }
-    set('end-foot', `Every family function ends. The memories (and the rishta photos) are forever.${isBest ? ' ★ New personal best!' : ''}`);
+    const badges = readJson(BADGES_KEY, []);
+    const unlock = (id) => { if (!badges.includes(id)) badges.push(id); };
+    if (tone === 'win') unlock('survived');
+    if (bondedIds.length === 4) unlock('diplomat');
+    if (tone === 'win' && this.mode === 'chaos') unlock('chaos_win');
+    if (tone === 'win' && this.mode === 'daily') unlock('daily_win');
+    if (onBalcony && reason !== 'burnout') unlock('balcony');
+    if (reason === 'burnout') unlock('burnt');
+    writeJson(BADGES_KEY, badges);
+    let streakNote = '';
+    if (this.mode === 'daily' && tone === 'win') {
+      const today = getTodayKey();
+      const daily = readJson(DAILY_KEY, { lastDate: null, streak: 0 });
+      const nextStreak = daily.lastDate === today ? daily.streak : (daily.streak || 0) + 1;
+      writeJson(DAILY_KEY, { lastDate: today, streak: nextStreak });
+      streakNote = ` · Daily streak: ${nextStreak}`;
+    }
+    set('end-foot', `Badges: ${badges.length}/6${streakNote}${isBest ? ' · ★ New personal best!' : ' · One more try?'}`);
     UI.scatterPetals(this.dom['end-petals'], reason !== 'burnout');
+    const grid = MAIN_NPC_IDS.map((id) => {
+      if (this.bonded[id]) return '💚';
+      if (this.interests[id] < GAME.RESOLVE_INTEREST) return '🍵';
+      if (this.interests[id] >= 75) return '🔥';
+      return '🟡';
+    }).join('');
     this.result = {
       reason, tone, stamp, title, subtitle, battery,
       bonds: bondedIds.length, calm: calmIds.length, onBalcony, score, isBest,
+      modeLabel: this.activeRules?.label || 'Family Dinner',
+      grid,
+      badgesCount: badges.length,
     };
+  }
+
+  recordGossip(npcId, kind, summary) {
+    if (!summary) return;
+    this.roomGossip.push({ npcId, kind, summary: String(summary).slice(0, 120) });
+    if (this.roomGossip.length > 5) this.roomGossip.splice(0, this.roomGossip.length - 5);
   }
 
   async copyResult() {
     const r = this.result;
     if (!r) return;
-    const text = `I played “Beta, Kitna Package Hai?” — ${r.title} (${r.stamp}) · Battery ${r.battery}% · Warm bonds ${r.bonds}/4 · Cooled down ${r.calm}/4. A first-person game about surviving an Indian family function. Can you make it to dinner?`;
+    const text = `Beta, Kitna Package Hai? (${r.modeLabel})\n${r.grid} · ${r.title} (${r.stamp})\n⚡ ${r.battery}% · ♥ ${r.bonds}/4 bonds · 🍵 ${r.calm}/4 cooled · 🏅 ${r.badgesCount}/6\nhttps://beta-kitna-package-hai.vercel.app`;
     let copied = false;
     try {
       await navigator.clipboard.writeText(text);

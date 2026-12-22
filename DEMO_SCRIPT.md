@@ -10,7 +10,7 @@
 
 1. `npm install && npm run dev`, open **http://localhost:5173** in Chrome, close other tabs, hide bookmarks bar (or record just the page area at 1440×900).
 2. **Optional live AI:** put `GEMINI_API_KEY=...` in `.env`, restart `npm run dev`, and confirm the menu badge says **`AI relatives: LIVE · gemini`**. Without a key the badge says *offline comedy engine* — the video still works, just don't claim live AI in the voiceover (the badge is visible on screen).
-3. Zoom browser to 100%, turn system sound on, click once on the page so audio is unlocked.
+3. Zoom browser to 100%, turn system sound on, click once on the page so audio is unlocked, and leave the HUD **voice toggle on**. The fixed opening and offline lines use the bundled **Chotu-TTS v0.3** clips; let Meera's opening finish so the voice and lip movement are visible in the recording. Any newly generated live-LLM wording uses the browser voice instead.
 4. Rehearse the beats below once so you know where Riya, the buffet, Brownie and the balcony door are.
 5. Record in one take if possible; pause 1 second between actions so the editor has room to cut.
 

@@ -31,6 +31,12 @@ export function buildAuntyPrompt(req = {}) {
         .join(', ')
     : '';
 
+  const gossipList = (Array.isArray(state.gossip) ? state.gossip : [])
+    .filter((entry) => entry && typeof entry.summary === 'string' && entry.npcId !== npcId)
+    .slice(-3)
+    .map((entry) => `- ${entry.summary.slice(0, 120)}`)
+    .join('\n');
+
   const system = `You are ${npc.name} ("${npc.role}") in a short, affectionate, comedic first-person browser game set at an Indian family function. The player is a college student trying to survive until dinner without running out of social battery.
 
 WHO YOU ARE
@@ -61,6 +67,7 @@ CURRENT MOMENT
 - Player's social battery: ${battery}/100.
 - Your interest: ${interest}/100. Your trust toward the player: ${trust}/100.
 ${heatNote ? `- Current aunty heat around the room: ${heatNote}.` : ''}
+${gossipList ? `- Fresh khandaan gossip you just overheard (work it naturally into your reply when it fits!):\n${gossipList}` : ''}
 ${history ? `Recent conversation:\n${history}` : 'This is the start of the conversation.'}
 
 THE PLAYER JUST SAID OR DID

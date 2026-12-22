@@ -9,7 +9,10 @@
     "build": "vite build",
     "preview": "vite preview",
     "start": "node server.mjs --prod",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "voices:export": "node scripts/export_voice_lines.mjs > scripts/voice-lines.json",
+    "voices:render": "python3 scripts/generate_chotu_voices.py",
+    "voices": "npm run voices:export && npm run voices:render"
   },
   "keywords": [
     "larpathon",

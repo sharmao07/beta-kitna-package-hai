@@ -1,19 +1,33 @@
 /**
- * Zero-asset audio: a tiny procedural tanpura-ish underscore + UI sound effects,
- * all synthesized with the Web Audio API. No music files, no licensing headaches.
+ * Game audio:
+ *  - music + UI sound effects are synthesized with the Web Audio API (zero assets)
+ *  - relative voices are pre-rendered Chotu-TTS v0.3 clips in /voices (static MP3s)
+ *  - anything not in the manifest (e.g. a live LLM line) falls back to the
+ *    browser's built-in speech synthesis, so the game still speaks.
  */
+const VOICE_BASE = `${import.meta.env?.BASE_URL || '/'}voices/`;
+
 export class AudioEngine {
   constructor() {
     this.ctx = null;
     this.master = null;
     this.musicGain = null;
     this.sfxGain = null;
+    this.speechGain = null;
     this.muted = false;
     this.ambientTimer = null;
     this.ambientStarted = false;
     this.step = 0;
     this.droneNodes = [];
     this.balconyMode = false;
+
+    // Chotu-TTS voice clips
+    this.voiceManifest = null;
+    this.voiceManifestPromise = null;
+    this.voiceBuffers = new Map(); // "npcId|text" -> Promise<AudioBuffer>
+    this.speechSource = null;
+    this.speechToken = 0;
+    this.prefetchedNpcs = new Set();
   }
 
   init() {
@@ -30,6 +44,9 @@ export class AudioEngine {
     this.sfxGain = this.ctx.createGain();
     this.sfxGain.gain.value = 0.9;
     this.sfxGain.connect(this.master);
+    this.speechGain = this.ctx.createGain();
+    this.speechGain.gain.value = 1.0;
+    this.speechGain.connect(this.master);
   }
 
   async unlock() {
@@ -283,12 +300,129 @@ export class AudioEngine {
     src.stop(now + duration + 0.05);
   }
 
+  /* --------------------------- Chotu-TTS ---------------------------- */
+
+  loadVoiceManifest() {
+    if (this.voiceManifest) return Promise.resolve(this.voiceManifest);
+    if (!this.voiceManifestPromise) {
+      this.voiceManifestPromise = fetch(`${VOICE_BASE}manifest.json`)
+        .then((res) => {
+          if (!res.ok) throw new Error(`voice manifest HTTP ${res.status}`);
+          return res.json();
+        })
+        .then((data) => {
+          this.voiceManifest = data?.clips && typeof data.clips === 'object' ? data.clips : {};
+          return this.voiceManifest;
+        })
+        .catch(() => {
+          // Static hosting without /voices, flaky network, etc. Browser TTS takes over.
+          this.voiceManifest = {};
+          this.voiceManifestPromise = null;
+          return this.voiceManifest;
+        });
+    }
+    return this.voiceManifestPromise;
+  }
+
+  loadVoiceClip(key, info) {
+    const cached = this.voiceBuffers.get(key);
+    if (cached) return cached;
+    this.init();
+    if (!this.ctx) return Promise.reject(new Error('Web Audio unavailable'));
+    const promise = fetch(`${VOICE_BASE}${info.file}`)
+      .then((res) => {
+        if (!res.ok) throw new Error(`voice clip HTTP ${res.status}`);
+        return res.arrayBuffer();
+      })
+      .then((data) => this.ctx.decodeAudioData(data))
+      .catch((error) => {
+        // Let a later attempt retry instead of caching the failure forever.
+        this.voiceBuffers.delete(key);
+        throw error;
+      });
+    this.voiceBuffers.set(key, promise);
+    return promise;
+  }
+
+  /** Warm this relative's scripted clips in the background when conversation starts. */
+  prefetchVoice(npcOrId) {
+    const id = typeof npcOrId === 'string' ? npcOrId : npcOrId?.id;
+    if (!id || this.prefetchedNpcs.has(id) || typeof window === 'undefined') return;
+    this.prefetchedNpcs.add(id);
+    this.loadVoiceManifest().then((manifest) => {
+      this.init();
+      if (!this.ctx) return;
+      const prefix = `${id}|`;
+      let count = 0;
+      for (const [key, info] of Object.entries(manifest)) {
+        if (!key.startsWith(prefix) || !info?.file) continue;
+        this.loadVoiceClip(key, info).catch(() => {});
+        count += 1;
+        if (count >= 30) break;
+      }
+    });
+  }
+
   /* ------------------------------ TTS ------------------------------- */
 
-  speak(text, npc, voiceOn = true) {
-    if (!voiceOn || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+  /**
+   * Speak a relative's line. Prefers the pre-rendered Chotu-TTS clip; falls
+   * back to browser speech synthesis for live-generated lines or missing clips.
+   * Returns the clip duration in seconds when a Chotu clip starts, else null.
+   */
+  async speak(text, npc, voiceOn = true) {
+    if (!voiceOn || typeof window === 'undefined') return null;
+    this.stopSpeaking();
+    const token = this.speechToken;
+    const cleanText = String(text || '');
+    const npcId = npc?.id;
+    const key = npcId ? `${npcId}|${cleanText}` : '';
+
+    if (key) {
+      try {
+        const manifest = await this.loadVoiceManifest();
+        const info = manifest[key];
+        if (info) {
+          this.init();
+          if (this.ctx && this.ctx.state === 'suspended') {
+            try {
+              await this.ctx.resume();
+            } catch {
+              /* browser can keep the context suspended until the next gesture */
+            }
+          }
+          const buffer = await this.loadVoiceClip(key, info);
+          if (token !== this.speechToken || !this.ctx || this.muted) return null;
+          if (this.ctx.state === 'suspended') {
+            try {
+              await this.ctx.resume();
+            } catch {
+              /* fall through and let the browser try anyway */
+            }
+          }
+          const source = this.ctx.createBufferSource();
+          source.buffer = buffer;
+          source.connect(this.speechGain || this.master || this.ctx.destination);
+          this.speechSource = source;
+          source.onended = () => {
+            if (this.speechSource === source) this.speechSource = null;
+          };
+          source.start();
+          return buffer.duration || info.duration || null;
+        }
+      } catch {
+        /* missing/broken clip: fall back to browser speech below */
+      }
+    }
+
+    if (token !== this.speechToken) return null;
+    this.speakBrowser(cleanText, npc);
+    return null;
+  }
+
+  speakBrowser(text, npc) {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
     try {
-      // Don't cut off the dinner bell or an existing line from the same speaker? Cancel old line to stay snappy.
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(String(text || '').replace(/…/g, '...'));
       utterance.pitch = npc?.voice?.pitch ?? 1;
@@ -311,6 +445,22 @@ export class AudioEngine {
   }
 
   stopSpeaking() {
+    this.speechToken += 1;
+    if (this.speechSource) {
+      const source = this.speechSource;
+      this.speechSource = null;
+      source.onended = null;
+      try {
+        source.stop();
+      } catch {
+        /* already stopped */
+      }
+      try {
+        source.disconnect();
+      } catch {
+        /* already disconnected */
+      }
+    }
     try {
       if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel();
     } catch {
