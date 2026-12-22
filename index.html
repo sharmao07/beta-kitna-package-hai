@@ -45,7 +45,7 @@
 
           <div class="timer-card" id="timer-card" aria-label="Time until dinner">
             <div class="timer-card__row">
-              <span class="timer-card__label">DINNER BELL IN</span>
+              <span class="timer-card__label" id="hud-mode-label">DINNER BELL IN</span>
               <span class="timer-card__time" id="timer-text">03:30</span>
             </div>
             <div class="timer-card__bar"><i id="timer-fill"></i></div>
@@ -146,6 +146,7 @@
           </header>
 
           <div class="dialogue__thread">
+            <p class="dlg-gossip is-hidden" id="dlg-gossip"></p>
             <p class="dialogue__player is-hidden" id="dlg-player-line"></p>
             <div class="dialogue__reply-wrap">
               <p class="dialogue__reply" id="dlg-reply"></p>

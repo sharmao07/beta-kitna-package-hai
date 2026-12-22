@@ -485,13 +485,19 @@ export class Game {
 
   updateMenuBest() {
     const best = readJson(BEST_KEY, null);
+    const badges = readJson(BADGES_KEY, []);
+    const daily = readJson(DAILY_KEY, { streak: 0 });
     const el = this.dom['menu-best'];
     if (!el) return;
-    if (!best) {
+    if (!best && !badges.length && !daily.streak) {
       el.classList.add('is-hidden');
       return;
     }
-    el.innerHTML = `<span aria-hidden="true">★</span> Your best evening: <b>${UI.escapeHtml(best.title || 'Survived')}</b> · ${Number(best.battery) || 0}% battery · ${Number(best.bonds) || 0} warm bond${best.bonds === 1 ? '' : 's'}`;
+    const parts = [];
+    if (best) parts.push(`Best: <b>${UI.escapeHtml(best.title || 'Survived')}</b> (${Number(best.battery) || 0}% · ${Number(best.bonds) || 0} bond${best.bonds === 1 ? '' : 's'})`);
+    parts.push(`Badges: <b>${badges.length}/6</b>`);
+    if (daily.streak) parts.push(`Daily streak: <b>${daily.streak}</b>`);
+    el.innerHTML = `<span aria-hidden="true">★</span> ${parts.join(' · ')}`;
     el.classList.remove('is-hidden');
   }
 
@@ -565,6 +571,14 @@ export class Game {
     const dur = this.activeRules?.duration || GAME.DURATION;
     if (this.dom['timer-text']) this.dom['timer-text'].textContent = UI.formatTime(this.timeLeft);
     if (this.dom['timer-fill']) this.dom['timer-fill'].style.transform = `scaleX(${clamp(this.timeLeft / dur, 0, 1)})`;
+    const modeLabel = document.getElementById('hud-mode-label');
+    if (modeLabel) {
+      modeLabel.textContent = this.mode === 'chaos'
+        ? 'CHAOS · 2 BONDS'
+        : this.mode === 'daily' && this.activeRules?.twistLabel
+          ? `DAILY · ${this.activeRules.twistLabel.toUpperCase()}`
+          : 'DINNER BELL IN';
+    }
     const card = this.dom['timer-card'];
     if (card) {
       card.classList.toggle('is-warn', this.timeLeft <= 45 && this.timeLeft > 15);
@@ -1625,6 +1639,16 @@ export class Game {
     if (this.dom['dlg-role']) this.dom['dlg-role'].textContent = npc.role;
     this.dom['dlg-source']?.classList.add('is-hidden');
     this.dom['dlg-player-line']?.classList.add('is-hidden');
+    const gossipEl = document.getElementById('dlg-gossip');
+    if (gossipEl) {
+      const heard = this.roomGossip.slice().reverse().find((g) => g.npcId && g.npcId !== npcId);
+      if (heard) {
+        gossipEl.innerHTML = `<span aria-hidden="true">👂</span> <span><b>Overheard:</b> ${UI.escapeHtml(heard.summary)}</span>`;
+        gossipEl.classList.remove('is-hidden');
+      } else {
+        gossipEl.classList.add('is-hidden');
+      }
+    }
     if (this.dom['dlg-deltas']) this.dom['dlg-deltas'].innerHTML = '';
     this.dom['dlg-thinking']?.classList.add('is-hidden');
     panel?.classList.remove('is-thinking');
@@ -1966,11 +1990,15 @@ export class Game {
     /* 4b — record juicy cross-relative gossip */
     if (isMain && intent === 'overshare') {
       this.recordGossip(npcId, 'overshare', `The player overshared about their package/future to ${npc.shortName}: "${text.slice(0, 60)}"`);
+      this.pulsePanel('is-shake');
     } else if (isMain && intent === 'rude') {
       this.recordGossip(npcId, 'rude', `The player snapped rudely at ${npc.shortName}.`);
+      this.pulsePanel('is-shake');
     } else if (isMain && intent === 'boundary' && !newBond) {
       this.recordGossip(npcId, 'boundary', `The player politely shut down ${npc.shortName}'s questioning.`);
     }
+    if (newBond) this.pulsePanel('is-bond-glow');
+    if (swarm) this.pulsePanel('is-shake');
 
     /* 5 — performance + dialogue UI */
     const reply = result.reply;
@@ -2285,14 +2313,14 @@ export class Game {
       writeJson(DAILY_KEY, { lastDate: today, streak: nextStreak });
       streakNote = ` · Daily streak: ${nextStreak}`;
     }
-    set('end-foot', `Badges: ${badges.length}/6${streakNote}${isBest ? ' · ★ New personal best!' : ' · One more try?'}`);
-    UI.scatterPetals(this.dom['end-petals'], reason !== 'burnout');
     const grid = MAIN_NPC_IDS.map((id) => {
       if (this.bonded[id]) return '💚';
       if (this.interests[id] < GAME.RESOLVE_INTEREST) return '🍵';
       if (this.interests[id] >= 75) return '🔥';
       return '🟡';
     }).join('');
+    set('end-foot', `${grid}  ·  Badges: ${badges.length}/6${streakNote}${isBest ? ' · ★ New best!' : ' · One more try?'}`);
+    UI.scatterPetals(this.dom['end-petals'], reason !== 'burnout');
     this.result = {
       reason, tone, stamp, title, subtitle, battery,
       bonds: bondedIds.length, calm: calmIds.length, onBalcony, score, isBest,
@@ -2302,10 +2330,26 @@ export class Game {
     };
   }
 
+  pulsePanel(cls) {
+    const panel = this.dom['dialogue-panel'];
+    if (!panel) return;
+    panel.classList.remove(cls);
+    void panel.offsetWidth;
+    panel.classList.add(cls);
+    window.setTimeout(() => panel.classList.remove(cls), cls === 'is-bond-glow' ? 1200 : 380);
+  }
+
   recordGossip(npcId, kind, summary) {
     if (!summary) return;
     this.roomGossip.push({ npcId, kind, summary: String(summary).slice(0, 120) });
     if (this.roomGossip.length > 5) this.roomGossip.splice(0, this.roomGossip.length - 5);
+    if (kind === 'overshare' || kind === 'rude') {
+      UI.showToast(
+        this.dom['toast-stack'],
+        `<b>Gossip spread!</b> Other relatives may bring that up.`,
+        { kind: 'warn', icon: '👂', duration: 2800 },
+      );
+    }
   }
 
   async copyResult() {
