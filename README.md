@@ -2,11 +2,32 @@
 
 **A first-person 3D browser game about surviving an Indian family function — one uncomfortable question at a time.**
 
-You're at the family function. Meera Aunty wants your package. Shaadi Uncle wants your wedding date. Sharma Ji wants you to be his son. Dinner is in 3 minutes 30 seconds, and your social battery is the only health bar you have.
+> **Play live:** [https://beta-kitna-package-hai.vercel.app](https://beta-kitna-package-hai.vercel.app) · Powered by **Live Groq AI (`openai/gpt-oss-120b`)**, **Three.js**, and **Chotu-TTS v0.3** voice-over.
 
-Walk the living room, talk to your relatives, choose your words carefully (or type your own), and try to do what no Indian kid has done before: **survive until dinner with your battery alive — and maybe even turn one interrogator into family.**
+You're at the family function. Meera Aunty wants your package. Shaadi Uncle wants your wedding date. Sharma Ji wants you to be his son. Dinner is in 3 minutes 30 seconds (or 2:30 in **Shaadi Chaos**!), and your social battery is the only health bar you have.
+
+Walk the living room, admire the cat meme wall frames, pet Brownie the dog, talk to your relatives with live AI (or type anything you want), and try to do what no Indian kid has done before: **survive until dinner with your battery alive — and turn at least one interrogator into family.**
 
 ![Beta, Kitna Package Hai? — living room](docs/screenshots/02-living-room.jpg)
+
+---
+
+## Demo Video (84 s · live cursor & clicks)
+
+Watch the full walkthrough recorded directly against the live Vercel deployment — showing the menu, **3 game modes**, **How to Survive**, **cat meme wall frames**, **fixed posters**, **live Groq AI reply & warm bond**, **cross-relative Khandaan Gossip (`Overheard:` banner)**, **Riya's distraction**, **petting Brownie**, **fake call from Mom**, **balcony breather**, and **win screen + share card**:
+
+- **[Watch / download `docs/demo-video.mp4`](docs/demo-video.mp4)** *(1280×720 H.264 MP4, ~9.9 MB, 84.6 s)*
+
+---
+
+## What's new & why it hits differently
+
+- **Live AI relatives (`groq · openai/gpt-oss-120b`):** Server-side validated JSON replies with strict delta clamping, repetition fatigue, and instant fallback to the offline comedy engine.
+- **Cross-relative Khandaan Gossip memory:** Overshare your salary or snap at one relative and a **`👂 Gossip spread!`** toast fires — walk over to another relative and see the **`👂 Overheard:`** banner as Groq weaves the drama straight into their reply.
+- **3 Game Modes:** **Family Dinner** (classic 3:30 / 1 bond), **Shaadi Chaos** (2:30 / 2 bonds / swarm at 80+), and **Daily Function** (seeded daily twist shared by everyone + streak tracking).
+- **Accessible Indian English + Chotu-TTS v0.3 voices:** Crisp, globally understandable Indian English with light iconic flavor (`beta`, `chai`, `shaadi`, `samosa`), spoken with **114 pre-rendered English Chotu-TTS clips** (4.0 MB total) and browser TTS fallback for newly generated live replies.
+- **Framed cat meme wall art & polished 3D cast:** *Sharma Ji's Cat* and *Package Cat* hung in the living room, plus fixed neck pivots, saree/mangalsutra/hoodie/phone geometry, and crisp wall posters.
+- **Wordle-style share card & 6 ending badges:** Copyable emoji grid (`💚🍵🟡🔥`) + personal best + daily streak saved in `localStorage`.
 
 ---
 
@@ -26,18 +47,19 @@ The solution is not "win the argument." It's **social aikido**: deflect with cha
 
 ## Screenshots
 
-| Menu | A warm bond forms |
+| Menu · 3 Modes · Live Groq Badge | How to Survive |
 | --- | --- |
-| ![Menu](docs/screenshots/01-menu.jpg) | ![Conversation](docs/screenshots/03-conversation-bond.jpg) |
-| **Riya runs interference** | **Mummy ji is calling** |
-| ![Riya distraction](docs/screenshots/04-riya-distract.jpg) | ![Fake call](docs/screenshots/05-fake-call.jpg) |
-| **The balcony breather** | **Dinner is served** |
-| ![Balcony](docs/screenshots/06-balcony-breather.jpg) | ![Win screen](docs/screenshots/07-win-screen.jpg) |
-
-<p align="center">
-  <img src="docs/screenshots/09-mobile-menu.jpg" width="250" alt="Mobile menu" />
-  <img src="docs/screenshots/10-mobile-dialogue.jpg" width="250" alt="Mobile dialogue" />
-</p>
+| ![Menu](docs/screenshots/01-menu.jpg) | ![How to Survive](docs/screenshots/01b-how-to-survive.jpg) |
+| **Cat meme wall frames** | **Fixed "Tonight's Menu" poster** |
+| ![Cat memes](docs/screenshots/11-cat-memes.jpg) | ![Fixed poster](docs/screenshots/12-fixed-poster.jpg) |
+| **Live Groq AI reply & warm bond** | **Khandaan Gossip (`Overheard:` banner)** |
+| ![Conversation](docs/screenshots/03-conversation-bond.jpg) | ![Khandaan Gossip](docs/screenshots/13-khandaan-gossip.jpg) |
+| **Riya runs interference** | **Petting Brownie (+8 battery)** |
+| ![Riya distraction](docs/screenshots/04-riya-distract.jpg) | ![Pet Brownie](docs/screenshots/14-pet-dog.jpg) |
+| **Fake call from Mom** | **The balcony breather** |
+| ![Fake call](docs/screenshots/05-fake-call.jpg) | ![Balcony](docs/screenshots/06-balcony-breather.jpg) |
+| **Dinner is served (Win + Emoji Grid)** | **Mobile ready** |
+| ![Win screen](docs/screenshots/07-win-screen.jpg) | <img src="docs/screenshots/09-mobile-menu.jpg" width="220" alt="Mobile menu" /> |
 
 ---
 
