@@ -202,17 +202,17 @@ function allyTip(req) {
   const [topId, topValue] = ranked[0] || [];
 
   if (!topId || Number(topValue) < 30) {
-    return 'Abhi sab shant hain. Kisi ek se dil se baat kar lo — dinner tak ek warm bond chahiye, warna bas survive karke nikal jaoge.';
+    return 'Everyone is calm right now. Go talk kindly to someone — you need at least one warm bond before dinner to truly win.';
   }
 
   const tips = {
-    meera: 'Usse Rohan ke CAT prep ke baare mein pooch ya uski chai ki tareef kar. Package ka topic khud hi thanda pad jaayega.',
-    rajesh: 'Usse nayi car ya apni shaadi ki kahani pooch. Woh apni hi kahaniyon mein khush ho jaayega.',
-    sharma: 'Usse advice maang ya uske bete ki tareef kar. Ego ko chot mat pahuncha.',
-    sushma: 'Uska khana accept kar ya recipe pooch. Woh safe hai — aur battery bhi bhar degi.',
+    meera: 'Ask her about Rohan’s CAT prep or praise her chai. The salary package question will cool right down.',
+    rajesh: 'Ask about his new car or his wedding story. He will happily talk about himself for ten minutes.',
+    sharma: 'Ask him for career advice or praise his son. Do not bruise that ego.',
+    sushma: 'Accept her food or ask for her recipe. She is safe — and she will recharge your social battery.',
   };
   const topNpc = NPCS[topId];
-  return `Sabse zyada heat ${topNpc.shortName} pe hai (${Math.round(Number(topValue))}%). ${tips[topId] || 'Uska topic badal do.'}`;
+  return `The biggest heat right now is ${topNpc.shortName} (${Math.round(Number(topValue))}%). ${tips[topId] || 'Change the subject fast.'}`;
 }
 
 /**

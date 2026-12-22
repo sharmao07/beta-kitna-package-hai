@@ -9,681 +9,681 @@
   "lines": [
     {
       "npcId": "meera",
-      "text": "Arre, aa gaye! Beta, baitho na… toh batao, kitna package hai?",
-      "key": "meera|Arre, aa gaye! Beta, baitho na… toh batao, kitna package hai?",
-      "file": "meera-49a993c6cfa1.mp3"
+      "text": "Oh, look who finally arrived! Sit down, beta… so tell me, what is your salary package?",
+      "key": "meera|Oh, look who finally arrived! Sit down, beta… so tell me, what is your salary package?",
+      "file": "meera-59d2ea7aef69.mp3"
     },
     {
       "npcId": "meera",
-      "text": "Arre beta, ab toh bas khana khaao. Package ki baat dinner ke baad!",
-      "key": "meera|Arre beta, ab toh bas khana khaao. Package ki baat dinner ke baad!",
-      "file": "meera-fd5a2af84839.mp3"
+      "text": "Alright beta, just enjoy the food now. We will talk about your package after dinner!",
+      "key": "meera|Alright beta, just enjoy the food now. We will talk about your package after dinner!",
+      "file": "meera-a905428ec7c4.mp3"
     },
     {
       "npcId": "meera",
-      "text": "Arre, tum phir aa gaye? Achha hai… waise ek baat batao, package ka number toh bata do na?",
-      "key": "meera|Arre, tum phir aa gaye? Achha hai… waise ek baat batao, package ka number toh bata do na?",
-      "file": "meera-4d5bc3e89d41.mp3"
+      "text": "Oh, you came back? That is lovely… by the way, just give me a rough number for your package?",
+      "key": "meera|Oh, you came back? That is lovely… by the way, just give me a rough number for your package?",
+      "file": "meera-f30a68d406aa.mp3"
     },
     {
       "npcId": "meera",
-      "text": "Dekho beta, maine kaha tha na — ab main package nahi poochungi. Bas thoda ghar ka haal-chaal suna do.",
-      "key": "meera|Dekho beta, maine kaha tha na — ab main package nahi poochungi. Bas thoda ghar ka haal-chaal suna do.",
-      "file": "meera-133618f681a5.mp3"
+      "text": "Look beta, I promised — no more salary questions. Just tell me how everything is at home.",
+      "key": "meera|Look beta, I promised — no more salary questions. Just tell me how everything is at home.",
+      "file": "meera-5fd7325ca7fb.mp3"
     },
     {
       "npcId": "meera",
-      "text": "Chai toh meri shaan hai, beta! Par chai pe charcha baad mein… pehle package ki baat karo na.",
-      "key": "meera|Chai toh meri shaan hai, beta! Par chai pe charcha baad mein… pehle package ki baat karo na.",
-      "file": "meera-2d61d50d7420.mp3"
+      "text": "Chai is my signature talent, beta! But tea talk can wait… first tell me about your salary package.",
+      "key": "meera|Chai is my signature talent, beta! But tea talk can wait… first tell me about your salary package.",
+      "file": "meera-3b40c1907c6a.mp3"
     },
     {
       "npcId": "meera",
-      "text": "Hmm, chai ki baat mein smartly nikal gaye. Theek hai, thoda time deti hoon… par main bhooli nahi hoon!",
-      "key": "meera|Hmm, chai ki baat mein smartly nikal gaye. Theek hai, thoda time deti hoon… par main bhooli nahi hoon!",
-      "file": "meera-0bf923900cfd.mp3"
+      "text": "Hmm, smoothly escaped using my chai. Fine, I will give you a minute… but I have not forgotten!",
+      "key": "meera|Hmm, smoothly escaped using my chai. Fine, I will give you a minute… but I have not forgotten!",
+      "file": "meera-544eb99fa3a7.mp3"
     },
     {
       "npcId": "meera",
-      "text": "Aunty ko chai se bahlaoge? Chalo, ek cup aur banaungi. Phir bhi package toh batana padega!",
-      "key": "meera|Aunty ko chai se bahlaoge? Chalo, ek cup aur banaungi. Phir bhi package toh batana padega!",
-      "file": "meera-0492e16c68f1.mp3"
+      "text": "Trying to bribe me with chai compliments? Alright, I will make another cup. Still want that number though!",
+      "key": "meera|Trying to bribe me with chai compliments? Alright, I will make another cup. Still want that number though!",
+      "file": "meera-1acaa6c456ce.mp3"
     },
     {
       "npcId": "meera",
-      "text": "Acha, acha… apni speed se, wah! Theek hai beta, jab news ho toh sabse pehle mujhe batana. Main toh apni beti jaisi hi hoon.",
-      "key": "meera|Acha, acha… apni speed se, wah! Theek hai beta, jab news ho toh sabse pehle mujhe batana. Main toh apni beti jaisi hi hoon.",
-      "file": "meera-f0b09e7d6904.mp3"
+      "text": "Oh, taking things at your own pace! Fine beta, just tell me first when there is good news. You are practically family.",
+      "key": "meera|Oh, taking things at your own pace! Fine beta, just tell me first when there is good news. You are practically family.",
+      "file": "meera-86d5600f1d47.mp3"
     },
     {
       "npcId": "meera",
-      "text": "Hmm, boundary set karna bhi zaroori hai. Theek hai, main nahi pooch rahi… par dinner tak yaad rakhna!",
-      "key": "meera|Hmm, boundary set karna bhi zaroori hai. Theek hai, main nahi pooch rahi… par dinner tak yaad rakhna!",
-      "file": "meera-c6b638d8961d.mp3"
+      "text": "Fair enough, healthy boundaries are important. Alright, I will drop it… for now, at least until dinner!",
+      "key": "meera|Fair enough, healthy boundaries are important. Alright, I will drop it… for now, at least until dinner!",
+      "file": "meera-3b191f3ccc93.mp3"
     },
     {
       "npcId": "meera",
-      "text": "Bas itna hi? Achha, mujhe bura nahi laga. Tum apne kaam se kaam rakho, main chai laati hoon.",
-      "key": "meera|Bas itna hi? Achha, mujhe bura nahi laga. Tum apne kaam se kaam rakho, main chai laati hoon.",
-      "file": "meera-f0b02d5e40d1.mp3"
+      "text": "That is all you are sharing? Do not worry, I am not offended. Focus on your work, I will bring chai.",
+      "key": "meera|That is all you are sharing? Do not worry, I am not offended. Focus on your work, I will bring chai.",
+      "file": "meera-0f0ca3a62a68.mp3"
     },
     {
       "npcId": "meera",
-      "text": "Rohan? Uska CAT prep toh zabardast chal raha hai! Mock tests mein 98 percentile aata hai. Tumne poocha toh achha laga… tum bhi apni padhai mein dhyan do na.",
-      "key": "meera|Rohan? Uska CAT prep toh zabardast chal raha hai! Mock tests mein 98 percentile aata hai. Tumne poocha toh achha laga… tum bhi apni padhai mein dhyan do na.",
-      "file": "meera-2a7891fac43f.mp3"
+      "text": "Rohan? His CAT prep is going wonderfully! He hit 98 percentile on his last mock test. Sweet of you to ask… keep studying too, beta.",
+      "key": "meera|Rohan? His CAT prep is going wonderfully! He hit 98 percentile on his last mock test. Sweet of you to ask… keep studying too, beta.",
+      "file": "meera-0fdc56f01123.mp3"
     },
     {
       "npcId": "meera",
-      "text": "Arre, Rohan ki baat mat karo, mujhe proud feel hota hai! Woh subah 5 baje uthta hai. Tum bhi ek din mere Rohan jaisa banoge.",
-      "key": "meera|Arre, Rohan ki baat mat karo, mujhe proud feel hota hai! Woh subah 5 baje uthta hai. Tum bhi ek din mere Rohan jaisa banoge.",
-      "file": "meera-ec8dcc89c651.mp3"
+      "text": "Do not get me started on Rohan, I am such a proud mother! He wakes up at 5 AM every day. You will shine like him one day.",
+      "key": "meera|Do not get me started on Rohan, I am such a proud mother! He wakes up at 5 AM every day. You will shine like him one day.",
+      "file": "meera-2ee12fe986bc.mp3"
     },
     {
       "npcId": "meera",
-      "text": "Rohan ne abhi ek aur mock test diya hai. Bhagwan kare is baar IIM mein ho jaye. Achha, tumhara scene kya hai?",
-      "key": "meera|Rohan ne abhi ek aur mock test diya hai. Bhagwan kare is baar IIM mein ho jaye. Achha, tumhara scene kya hai?",
-      "file": "meera-69323b9ac7bb.mp3"
+      "text": "Rohan just took another mock test. Fingers crossed he gets into a top business school! Anyway, what is your plan?",
+      "key": "meera|Rohan just took another mock test. Fingers crossed he gets into a top business school! Anyway, what is your plan?",
+      "file": "meera-bdf8c9f4da79.mp3"
     },
     {
       "npcId": "meera",
-      "text": "Arre, sharminda mat karo! Saree toh kuch bhi nahi, meri cooking hi meri pehchaan hai. Tum toh pura Sharma ji ke bete ko bhi peeche chhod doge!",
-      "key": "meera|Arre, sharminda mat karo! Saree toh kuch bhi nahi, meri cooking hi meri pehchaan hai. Tum toh pura Sharma ji ke bete ko bhi peeche chhod doge!",
-      "file": "meera-a0b1e98bd51e.mp3"
+      "text": "Oh stop, you are making me blush! The saree is nothing, my cooking is my real pride. You could easily beat Sharma ji’s son!",
+      "key": "meera|Oh stop, you are making me blush! The saree is nothing, my cooking is my real pride. You could easily beat Sharma ji’s son!",
+      "file": "meera-5a6ceac64b19.mp3"
     },
     {
       "npcId": "meera",
-      "text": "Bas bas, itna pyaar mat do! Achha beta, tum toh sach mein samajhdaar ho. Rohan ko bhi tumse thodi tips leni chahiye.",
-      "key": "meera|Bas bas, itna pyaar mat do! Achha beta, tum toh sach mein samajhdaar ho. Rohan ko bhi tumse thodi tips leni chahiye.",
-      "file": "meera-34614826a143.mp3"
+      "text": "Okay okay, too much sweetness! Honestly beta, you are such a smart kid. Rohan should take a few tips from you.",
+      "key": "meera|Okay okay, too much sweetness! Honestly beta, you are such a smart kid. Rohan should take a few tips from you.",
+      "file": "meera-6c51c4643a8b.mp3"
     },
     {
       "npcId": "meera",
-      "text": "Dil khush kar diya, beta! Aao, ek extra paratha lo. Aaj toh main tumhe apna favourite maan chuki hoon.",
-      "key": "meera|Dil khush kar diya, beta! Aao, ek extra paratha lo. Aaj toh main tumhe apna favourite maan chuki hoon.",
-      "file": "meera-fee8c8187b76.mp3"
+      "text": "You just made my whole evening, beta! Come take an extra paratha. You are officially my favourite tonight.",
+      "key": "meera|You just made my whole evening, beta! Come take an extra paratha. You are officially my favourite tonight.",
+      "file": "meera-ebdb63f4ab69.mp3"
     },
     {
       "npcId": "meera",
-      "text": "Ohho! Sirf itna? Sharma ji ka beta toh 40 LPA mein hai. Rohan, idhar aao! Beta, isse bhi zyada batana!",
-      "key": "meera|Ohho! Sirf itna? Sharma ji ka beta toh 40 LPA mein hai. Rohan, idhar aao! Beta, isse bhi zyada batana!",
-      "file": "meera-a90e17e1aa3e.mp3"
+      "text": "Oh! Just that much? Sharma ji’s son is making 40 lakhs a year. Rohan, come listen to this! Beta, tell us everything!",
+      "key": "meera|Oh! Just that much? Sharma ji’s son is making 40 lakhs a year. Rohan, come listen to this! Beta, tell us everything!",
+      "file": "meera-c2554ac7e9ce.mp3"
     },
     {
       "npcId": "meera",
-      "text": "Achha, achha! Ye toh breaking news hai. Rohan! Riya! Suno, inka package kitna hai!",
-      "key": "meera|Achha, achha! Ye toh breaking news hai. Rohan! Riya! Suno, inka package kitna hai!",
-      "file": "meera-d58fa087e8e2.mp3"
+      "text": "Well well, this is breaking news! Rohan! Riya! Come hear what their package is!",
+      "key": "meera|Well well, this is breaking news! Rohan! Riya! Come hear what their package is!",
+      "file": "meera-3ff40012ac6f.mp3"
     },
     {
       "npcId": "meera",
-      "text": "Hmm, theek hai… par company ka naam kya hai? Aur increment kab hai? Detail mein batao na!",
-      "key": "meera|Hmm, theek hai… par company ka naam kya hai? Aur increment kab hai? Detail mein batao na!",
-      "file": "meera-1210cb714964.mp3"
+      "text": "Hmm, alright… what is the company name? And when is the next raise? Give me the full details!",
+      "key": "meera|Hmm, alright… what is the company name? And when is the next raise? Give me the full details!",
+      "file": "meera-a175d53bfbdf.mp3"
     },
     {
       "npcId": "meera",
-      "text": "Haw! Yeh generation! Main toh tumhare bhale ke liye pooch rahi thi. Chalo, Sharma ji ko bulati hoon!",
-      "key": "meera|Haw! Yeh generation! Main toh tumhare bhale ke liye pooch rahi thi. Chalo, Sharma ji ko bulati hoon!",
-      "file": "meera-aeaf5f1f396a.mp3"
+      "text": "My goodness, this generation! I was only asking for your own good. Wait until I call Sharma ji over!",
+      "key": "meera|My goodness, this generation! I was only asking for your own good. Wait until I call Sharma ji over!",
+      "file": "meera-7830caa35b1e.mp3"
     },
     {
       "npcId": "meera",
-      "text": "Uff, itna gussa? Theek hai, main kuch nahi poochti. Par ye baat main bhoolungi nahi.",
-      "key": "meera|Uff, itna gussa? Theek hai, main kuch nahi poochti. Par ye baat main bhoolungi nahi.",
-      "file": "meera-8db4a7ed8756.mp3"
+      "text": "Whoa, why so angry? Fine, I will not ask a single thing more. I will remember this, though.",
+      "key": "meera|Whoa, why so angry? Fine, I will not ask a single thing more. I will remember this, though.",
+      "file": "meera-b8cd7d0e1802.mp3"
     },
     {
       "npcId": "meera",
-      "text": "Hmm… achha, achha. Aur? Baaki kya chal raha hai life mein?",
-      "key": "meera|Hmm… achha, achha. Aur? Baaki kya chal raha hai life mein?",
-      "file": "meera-d7ce29a84661.mp3"
+      "text": "Hmm… okay, okay. And what else is going on in life?",
+      "key": "meera|Hmm… okay, okay. And what else is going on in life?",
+      "file": "meera-45c07f7bb99a.mp3"
     },
     {
       "npcId": "meera",
-      "text": "Theek hai, theek hai. Par package ka number toh bata do na, sirf approximate?",
-      "key": "meera|Theek hai, theek hai. Par package ka number toh bata do na, sirf approximate?",
-      "file": "meera-8093c83793f9.mp3"
+      "text": "Right, right. Still, give me an approximate number for the package?",
+      "key": "meera|Right, right. Still, give me an approximate number for the package?",
+      "file": "meera-942176a49101.mp3"
     },
     {
       "npcId": "meera",
-      "text": "Interesting… chalo, chhodo. Tumhari mummy ne bataya tha tum kaam dhoond rahe ho?",
-      "key": "meera|Interesting… chalo, chhodo. Tumhari mummy ne bataya tha tum kaam dhoond rahe ho?",
-      "file": "meera-9249de4272bf.mp3"
+      "text": "Interesting… anyway, your mom mentioned you were job hunting?",
+      "key": "meera|Interesting… anyway, your mom mentioned you were job hunting?",
+      "file": "meera-5371a6d64703.mp3"
     },
     {
       "npcId": "rajesh",
-      "text": "Beta, namaste! Toh… shaadi kab karoge? Ladka ho ya ladki, rishta toh pakka hai!",
-      "key": "rajesh|Beta, namaste! Toh… shaadi kab karoge? Ladka ho ya ladki, rishta toh pakka hai!",
-      "file": "rajesh-d6ad632b561a.mp3"
+      "text": "Hello beta! So… when is the wedding? I already have a wonderful match waiting in my pocket!",
+      "key": "rajesh|Hello beta! So… when is the wedding? I already have a wonderful match waiting in my pocket!",
+      "file": "rajesh-78268a987433.mp3"
     },
     {
       "npcId": "rajesh",
-      "text": "Arre beta, tum toh mere favourite ho! Chalo, khana khaao, rishta baad mein dekhenge.",
-      "key": "rajesh|Arre beta, tum toh mere favourite ho! Chalo, khana khaao, rishta baad mein dekhenge.",
-      "file": "rajesh-401d16a2b8f3.mp3"
+      "text": "You are my absolute favourite, beta! Go enjoy dinner, we will look at matches later.",
+      "key": "rajesh|You are my absolute favourite, beta! Go enjoy dinner, we will look at matches later.",
+      "file": "rajesh-010da2e2fd72.mp3"
     },
     {
       "npcId": "rajesh",
-      "text": "Arre beta, tum toh mere favourite ho! Waise… rishta dekh liya kya? Sirf haan ya na!",
-      "key": "rajesh|Arre beta, tum toh mere favourite ho! Waise… rishta dekh liya kya? Sirf haan ya na!",
-      "file": "rajesh-58a35f7a2795.mp3"
+      "text": "My favourite kid is back! Quick question — any luck with the wedding plans? Yes or no!",
+      "key": "rajesh|My favourite kid is back! Quick question — any luck with the wedding plans? Yes or no!",
+      "file": "rajesh-f802deb353a4.mp3"
     },
     {
       "npcId": "rajesh",
-      "text": "Arey, mera favourite beta! Ab main rishta nahi poochunga. Bas ek selfie le lete hain!",
-      "key": "rajesh|Arey, mera favourite beta! Ab main rishta nahi poochunga. Bas ek selfie le lete hain!",
-      "file": "rajesh-1fb183f0deaa.mp3"
+      "text": "There is my favourite beta! Relax, no more matchmaking talk. Just grab a quick selfie with me!",
+      "key": "rajesh|There is my favourite beta! Relax, no more matchmaking talk. Just grab a quick selfie with me!",
+      "file": "rajesh-ee8d9893714c.mp3"
     },
     {
       "npcId": "rajesh",
-      "text": "Arre car?! Beta, tumhe meri car pasand aayi? Chalo, kal drive pe le jaunga! Par haan, shaadi ke baare mein socha kya?",
-      "key": "rajesh|Arre car?! Beta, tumhe meri car pasand aayi? Chalo, kal drive pe le jaunga! Par haan, shaadi ke baare mein socha kya?",
-      "file": "rajesh-a32edd8d43bb.mp3"
+      "text": "Oh, my new car? You noticed! I will take you for a spin tomorrow. So anyway, have you thought about marriage?",
+      "key": "rajesh|Oh, my new car? You noticed! I will take you for a spin tomorrow. So anyway, have you thought about marriage?",
+      "file": "rajesh-ac6bef57a68d.mp3"
     },
     {
       "npcId": "rajesh",
-      "text": "Car toh bas ek chhoti si hai, beta. Par tumhare liye toh main nayi le aata! Ab batao, ladki ka scene kya hai?",
-      "key": "rajesh|Car toh bas ek chhoti si hai, beta. Par tumhare liye toh main nayi le aata! Ab batao, ladki ka scene kya hai?",
-      "file": "rajesh-fa75f38f430a.mp3"
+      "text": "That car is just a small upgrade, beta. I would buy you a brand new one! Now tell me, anyone special yet?",
+      "key": "rajesh|That car is just a small upgrade, beta. I would buy you a brand new one! Now tell me, anyone special yet?",
+      "file": "rajesh-f8a1309974ac.mp3"
     },
     {
       "npcId": "rajesh",
-      "text": "Ho ho, car ki baat chhodo. Pehle ye batao, rishta dekhna shuru kiya ya nahi?",
-      "key": "rajesh|Ho ho, car ki baat chhodo. Pehle ye batao, rishta dekhna shuru kiya ya nahi?",
-      "file": "rajesh-013cc367e49b.mp3"
+      "text": "Forget the car for a second. First tell me, have you started looking for a match or not?",
+      "key": "rajesh|Forget the car for a second. First tell me, have you started looking for a match or not?",
+      "file": "rajesh-e2d8c0db5fb6.mp3"
     },
     {
       "npcId": "rajesh",
-      "text": "Acha, acha! Pehle career, phir shaadi — bilkul sahi socha. Par card mujhe hi pehla milna chahiye, promise?",
-      "key": "rajesh|Acha, acha! Pehle career, phir shaadi — bilkul sahi socha. Par card mujhe hi pehla milna chahiye, promise?",
-      "file": "rajesh-563818879817.mp3"
+      "text": "Smart thinking! Career first, wedding second. Just promise I get the very first invitation card, deal?",
+      "key": "rajesh|Smart thinking! Career first, wedding second. Just promise I get the very first invitation card, deal?",
+      "file": "rajesh-699a0aa0dc8d.mp3"
     },
     {
       "npcId": "rajesh",
-      "text": "Theek hai beta, main samajhta hoon. Par ek baat yaad rakhna: sahi waqt pe rishta mat talna!",
-      "key": "rajesh|Theek hai beta, main samajhta hoon. Par ek baat yaad rakhna: sahi waqt pe rishta mat talna!",
-      "file": "rajesh-c7816efd56c9.mp3"
+      "text": "Alright beta, I respect that. Just remember one thing: do not delay a great match when it shows up!",
+      "key": "rajesh|Alright beta, I respect that. Just remember one thing: do not delay a great match when it shows up!",
+      "file": "rajesh-5a5e3c14401e.mp3"
     },
     {
       "npcId": "rajesh",
-      "text": "Arre wah, discipline! Chalo, tumhari baat mein dum hai. Main tumhare papa se baat karta hoon… baad mein.",
-      "key": "rajesh|Arre wah, discipline! Chalo, tumhari baat mein dum hai. Main tumhare papa se baat karta hoon… baad mein.",
-      "file": "rajesh-a4d219b80078.mp3"
+      "text": "Ooh, discipline! I like how you think. I will talk to your dad… maybe later.",
+      "key": "rajesh|Ooh, discipline! I like how you think. I will talk to your dad… maybe later.",
+      "file": "rajesh-397f8d113eb9.mp3"
     },
     {
       "npcId": "rajesh",
-      "text": "Arre, meri shaadi?! Best decision tha! Tumhari aunty ne mujhe mute karke bhi sunna sikhaya! Ek din tum bhi samjhoge.",
-      "key": "rajesh|Arre, meri shaadi?! Best decision tha! Tumhari aunty ne mujhe mute karke bhi sunna sikhaya! Ek din tum bhi samjhoge.",
-      "file": "rajesh-cc71d9bfdf1f.mp3"
+      "text": "My wedding? Best decision of my life! Your aunty taught me how to listen even on mute! You will learn too.",
+      "key": "rajesh|My wedding? Best decision of my life! Your aunty taught me how to listen even on mute! You will learn too.",
+      "file": "rajesh-7deb030841b7.mp3"
     },
     {
       "npcId": "rajesh",
-      "text": "Ho ho, meri shaadi ka kissa toh lamba hai. Honeymoon pe main apni car bhool gaya tha! Tum bhi aaoge tab sunaunga.",
-      "key": "rajesh|Ho ho, meri shaadi ka kissa toh lamba hai. Honeymoon pe main apni car bhool gaya tha! Tum bhi aaoge tab sunaunga.",
-      "file": "rajesh-1cd2ca8cd1ed.mp3"
+      "text": "Oh ho, my wedding is a legendary story. I literally forgot my car on our honeymoon! I will tell you the whole thing.",
+      "key": "rajesh|Oh ho, my wedding is a legendary story. I literally forgot my car on our honeymoon! I will tell you the whole thing.",
+      "file": "rajesh-abda223da8d0.mp3"
     },
     {
       "npcId": "rajesh",
-      "text": "Beta, shaadi ek team sport hai. Main captain, tumhari aunty coach! Ab tumhara team kab banega?",
-      "key": "rajesh|Beta, shaadi ek team sport hai. Main captain, tumhari aunty coach! Ab tumhara team kab banega?",
-      "file": "rajesh-970b56642fba.mp3"
+      "text": "Beta, marriage is a team sport. I am the captain, your aunty is the coach! When are you drafting your team?",
+      "key": "rajesh|Beta, marriage is a team sport. I am the captain, your aunty is the coach! When are you drafting your team?",
+      "file": "rajesh-14a7f8833765.mp3"
     },
     {
       "npcId": "rajesh",
-      "text": "Arre, tumne toh dil jeet liya! Aise hi log family function ki jaan hote hain. Chalo, ek selfie lete hain!",
-      "key": "rajesh|Arre, tumne toh dil jeet liya! Aise hi log family function ki jaan hote hain. Chalo, ek selfie lete hain!",
-      "file": "rajesh-072cb5d7e26c.mp3"
+      "text": "Aha, you just won my heart! People like you bring the whole family alive. Come on, selfie time!",
+      "key": "rajesh|Aha, you just won my heart! People like you bring the whole family alive. Come on, selfie time!",
+      "file": "rajesh-a5e84d94ab38.mp3"
     },
     {
       "npcId": "rajesh",
-      "text": "Ho ho ho! Beta, tum toh mere favourite ho. Rishta bhool jao, tum toh already hamara parivaar ho!",
-      "key": "rajesh|Ho ho ho! Beta, tum toh mere favourite ho. Rishta bhool jao, tum toh already hamara parivaar ho!",
-      "file": "rajesh-5938123c6b6c.mp3"
+      "text": "Ho ho ho! Beta, you are officially my favourite. Forget the matchmaking, you are already family!",
+      "key": "rajesh|Ho ho ho! Beta, you are officially my favourite. Forget the matchmaking, you are already family!",
+      "file": "rajesh-2908020aa8af.mp3"
     },
     {
       "npcId": "rajesh",
-      "text": "Kya baat hai! Aaj toh main tumhe apni car ki keys bhi de dunga. Bas dhyaan se chalana!",
-      "key": "rajesh|Kya baat hai! Aaj toh main tumhe apni car ki keys bhi de dunga. Bas dhyaan se chalana!",
-      "file": "rajesh-2850d5ada60e.mp3"
+      "text": "What a line! Tonight I might even hand you my car keys. Just drive carefully!",
+      "key": "rajesh|What a line! Tonight I might even hand you my car keys. Just drive carefully!",
+      "file": "rajesh-9e05514dd508.mp3"
     },
     {
       "npcId": "rajesh",
-      "text": "Ohho! Toh koi hai?! Kis gaon ka hai? Family kaisi hai? Photo dikhao, main rishta pakka karta hoon!",
-      "key": "rajesh|Ohho! Toh koi hai?! Kis gaon ka hai? Family kaisi hai? Photo dikhao, main rishta pakka karta hoon!",
-      "file": "rajesh-fb8bf5dc40c3.mp3"
+      "text": "Oh! So there IS someone?! Which city? What family? Show me a photo, I will finalize the wedding right now!",
+      "key": "rajesh|Oh! So there IS someone?! Which city? What family? Show me a photo, I will finalize the wedding right now!",
+      "file": "rajesh-269c07583718.mp3"
     },
     {
       "npcId": "rajesh",
-      "text": "Breaking news! Sabko batata hoon! Arre Meera! Sharma ji! Inka rishta tay ho gaya samjho!",
-      "key": "rajesh|Breaking news! Sabko batata hoon! Arre Meera! Sharma ji! Inka rishta tay ho gaya samjho!",
-      "file": "rajesh-ef4a1e541fb5.mp3"
+      "text": "Breaking news! Hey Meera! Sharma ji! Start planning, the wedding is basically confirmed!",
+      "key": "rajesh|Breaking news! Hey Meera! Sharma ji! Start planning, the wedding is basically confirmed!",
+      "file": "rajesh-88dbfff96318.mp3"
     },
     {
       "npcId": "rajesh",
-      "text": "Haan haan, ab toh baat pakki! Beta, shaadi ki date bhi bata do, main pandit ji ko call karta hoon.",
-      "key": "rajesh|Haan haan, ab toh baat pakki! Beta, shaadi ki date bhi bata do, main pandit ji ko call karta hoon.",
-      "file": "rajesh-7b0cc298a36b.mp3"
+      "text": "Wonderful, wonderful! Just give me a date and I will call the wedding planner tonight.",
+      "key": "rajesh|Wonderful, wonderful! Just give me a date and I will call the wedding planner tonight.",
+      "file": "rajesh-4b46792cbf73.mp3"
     },
     {
       "npcId": "rajesh",
-      "text": "Arre, itna gussa? Main toh apna farz nibha raha tha! Chalo, main chup hi rehta hoon.",
-      "key": "rajesh|Arre, itna gussa? Main toh apna farz nibha raha tha! Chalo, main chup hi rehta hoon.",
-      "file": "rajesh-782c66957aae.mp3"
+      "text": "Whoa, why so grumpy? I was only doing my uncle duty! Fine, I will keep quiet.",
+      "key": "rajesh|Whoa, why so grumpy? I was only doing my uncle duty! Fine, I will keep quiet.",
+      "file": "rajesh-0445319e745c.mp3"
     },
     {
       "npcId": "rajesh",
-      "text": "Uff, aaj kal ke bachche! Theek hai beta, tum bade ho, tumhari marzi. Par ek din zaroor samjhoge.",
-      "key": "rajesh|Uff, aaj kal ke bachche! Theek hai beta, tum bade ho, tumhari marzi. Par ek din zaroor samjhoge.",
-      "file": "rajesh-141fe6df0547.mp3"
+      "text": "Ah, kids these days! Alright beta, you are grown up, your choice. One day you will thank me.",
+      "key": "rajesh|Ah, kids these days! Alright beta, you are grown up, your choice. One day you will thank me.",
+      "file": "rajesh-fb94344ae558.mp3"
     },
     {
       "npcId": "rajesh",
-      "text": "Hmm… achha. Toh matlab abhi tak koi plan nahi? Koi baat nahi, main hoon na!",
-      "key": "rajesh|Hmm… achha. Toh matlab abhi tak koi plan nahi? Koi baat nahi, main hoon na!",
-      "file": "rajesh-59301941a817.mp3"
+      "text": "Hmm… okay. So no plans yet? No worries, I have plenty of connections!",
+      "key": "rajesh|Hmm… okay. So no plans yet? No worries, I have plenty of connections!",
+      "file": "rajesh-e95ac794ff2c.mp3"
     },
     {
       "npcId": "rajesh",
-      "text": "Chalo chalo, baat badalte hain. Tumhe cricket dekha kya aaj?",
-      "key": "rajesh|Chalo chalo, baat badalte hain. Tumhe cricket dekha kya aaj?",
-      "file": "rajesh-b916f81a6e6e.mp3"
+      "text": "Let us change the topic then. Did you catch the cricket score today?",
+      "key": "rajesh|Let us change the topic then. Did you catch the cricket score today?",
+      "file": "rajesh-733271990820.mp3"
     },
     {
       "npcId": "rajesh",
-      "text": "Theek hai beta. Par ek baat suno — shaadi ke liye umar nahi, samajh chahiye.",
-      "key": "rajesh|Theek hai beta. Par ek baat suno — shaadi ke liye umar nahi, samajh chahiye.",
-      "file": "rajesh-26c828608c22.mp3"
+      "text": "Fair enough, beta. Just remember — marriage is not about age, it is about readiness.",
+      "key": "rajesh|Fair enough, beta. Just remember — marriage is not about age, it is about readiness.",
+      "file": "rajesh-6c928de31ff4.mp3"
     },
     {
       "npcId": "sharma",
-      "text": "Dekho kaun aaya hai! Sharma ji ka beta toh ab 40 LPA mein hai… tumhara kya scene hai, beta?",
-      "key": "sharma|Dekho kaun aaya hai! Sharma ji ka beta toh ab 40 LPA mein hai… tumhara kya scene hai, beta?",
-      "file": "sharma-70968e56d736.mp3"
+      "text": "Look who showed up! My son is already earning 40 lakhs a year… how are things going on your end, beta?",
+      "key": "sharma|Look who showed up! My son is already earning 40 lakhs a year… how are things going on your end, beta?",
+      "file": "sharma-de4ddbc896c4.mp3"
     },
     {
       "npcId": "sharma",
-      "text": "Arre beta, tum bhi kam nahi ho! Chalo, kabhi mere terrace garden pe aana, tomato ke paudhe dikhaunga.",
-      "key": "sharma|Arre beta, tum bhi kam nahi ho! Chalo, kabhi mere terrace garden pe aana, tomato ke paudhe dikhaunga.",
-      "file": "sharma-589c600afd05.mp3"
+      "text": "You are doing great yourself, beta! Come visit my terrace garden sometime, I will show you my tomatoes.",
+      "key": "sharma|You are doing great yourself, beta! Come visit my terrace garden sometime, I will show you my tomatoes.",
+      "file": "sharma-c67bf7fd7fab.mp3"
     },
     {
       "npcId": "sharma",
-      "text": "Dekho kaun wapas aaya! Beta, thoda aur advice chahiye ya apna package ka scene bataoge?",
-      "key": "sharma|Dekho kaun wapas aaya! Beta, thoda aur advice chahiye ya apna package ka scene bataoge?",
-      "file": "sharma-452238b1e20c.mp3"
+      "text": "Look who is back! Do you want more life advice, or are you ready to share your salary?",
+      "key": "sharma|Look who is back! Do you want more life advice, or are you ready to share your salary?",
+      "file": "sharma-f6d8f47562dd.mp3"
     },
     {
       "npcId": "sharma",
-      "text": "Arre beta, phir aa gaye? Chalo, achha kiya — mere tamatar dekh lo, package baad mein.",
-      "key": "sharma|Arre beta, phir aa gaye? Chalo, achha kiya — mere tamatar dekh lo, package baad mein.",
-      "file": "sharma-226012c33e6b.mp3"
+      "text": "Oh, back again? Good — let us talk about my terrace tomatoes and skip the salary comparisons.",
+      "key": "sharma|Oh, back again? Good — let us talk about my terrace tomatoes and skip the salary comparisons.",
+      "file": "sharma-2f8d92aba1f2.mp3"
     },
     {
       "npcId": "sharma",
-      "text": "Arre, tamatar?! Beta, tumhe gardening ka shauk hai? Wah! Par woh toh timepass hai, asli baat career ki hai…",
-      "key": "sharma|Arre, tamatar?! Beta, tumhe gardening ka shauk hai? Wah! Par woh toh timepass hai, asli baat career ki hai…",
-      "file": "sharma-e921d2d9c480.mp3"
+      "text": "Oh, my tomatoes? You enjoy gardening? Wonderful! Still, that is just a hobby — let us talk about your career.",
+      "key": "sharma|Oh, my tomatoes? You enjoy gardening? Wonderful! Still, that is just a hobby — let us talk about your career.",
+      "file": "sharma-1426cb01d9e4.mp3"
     },
     {
       "npcId": "sharma",
-      "text": "Mere tamatar toh organic hain, beta. Tum bhi socho, life mein organic growth chahiye! Package kitna hai, waise?",
-      "key": "sharma|Mere tamatar toh organic hain, beta. Tum bhi socho, life mein organic growth chahiye! Package kitna hai, waise?",
-      "file": "sharma-91b97a1dbc2a.mp3"
+      "text": "My tomatoes are 100% organic, beta. Just like you need organic career growth! So what is your package?",
+      "key": "sharma|My tomatoes are 100% organic, beta. Just like you need organic career growth! So what is your package?",
+      "file": "sharma-1065e0dbbf08.mp3"
     },
     {
       "npcId": "sharma",
-      "text": "Ho ho, garden ki baat baad mein. Pehle batao, Sharma ji ke bete se kitna peeche ho?",
-      "key": "sharma|Ho ho, garden ki baat baad mein. Pehle batao, Sharma ji ke bete se kitna peeche ho?",
-      "file": "sharma-b7bdf8c491f0.mp3"
+      "text": "Haha, garden talk can wait. First tell me, how far behind my son are you?",
+      "key": "sharma|Haha, garden talk can wait. First tell me, how far behind my son are you?",
+      "file": "sharma-c9edf551413e.mp3"
     },
     {
       "npcId": "sharma",
-      "text": "Hmm, apni speed… theek hai, theek hai. Par beta, comparison hi progress ka pehla step hai. Main toh tumhara bhala chahta hoon.",
-      "key": "sharma|Hmm, apni speed… theek hai, theek hai. Par beta, comparison hi progress ka pehla step hai. Main toh tumhara bhala chahta hoon.",
-      "file": "sharma-9c7e954ac1cb.mp3"
+      "text": "Hmm, your own timeline… fine, fine. Remember though, healthy comparison drives success. I just want the best for you.",
+      "key": "sharma|Hmm, your own timeline… fine, fine. Remember though, healthy comparison drives success. I just want the best for you.",
+      "file": "sharma-e809143d27ac.mp3"
     },
     {
       "npcId": "sharma",
-      "text": "Achha, toh tum apne pace pe ho. Chal, maan liya. Par Sharma ji ke bete ne bhi ek din yahi kaha tha!",
-      "key": "sharma|Achha, toh tum apne pace pe ho. Chal, maan liya. Par Sharma ji ke bete ne bhi ek din yahi kaha tha!",
-      "file": "sharma-11f9aa45b1c2.mp3"
+      "text": "Alright, going at your own pace. Fair enough. Funny thing — my son used to say that too!",
+      "key": "sharma|Alright, going at your own pace. Fair enough. Funny thing — my son used to say that too!",
+      "file": "sharma-7d69648d24f2.mp3"
     },
     {
       "npcId": "sharma",
-      "text": "Sahi baat hai, beta. Par yaad rakhna, market mein competition bahut hai. Advice chahiye toh batana.",
-      "key": "sharma|Sahi baat hai, beta. Par yaad rakhna, market mein competition bahut hai. Advice chahiye toh batana.",
-      "file": "sharma-43b0afdd35b8.mp3"
+      "text": "Fair point, beta. Just remember the market is competitive. Ask me whenever you want advice.",
+      "key": "sharma|Fair point, beta. Just remember the market is competitive. Ask me whenever you want advice.",
+      "file": "sharma-d98bf501953d.mp3"
     },
     {
       "npcId": "sharma",
-      "text": "Arre, advice?! Beta, tumne sahi jagah poocha! Suno — subah 5 baje utho, phone door rakho, aur roz 12 ghante padho. Mere bete ne yahi kiya!",
-      "key": "sharma|Arre, advice?! Beta, tumne sahi jagah poocha! Suno — subah 5 baje utho, phone door rakho, aur roz 12 ghante padho. Mere bete ne yahi kiya!",
-      "file": "sharma-cd327333831f.mp3"
+      "text": "Career advice? You came to the right man! Wake up at 5 AM, lock your phone away, and study 12 hours a day. Just like my son!",
+      "key": "sharma|Career advice? You came to the right man! Wake up at 5 AM, lock your phone away, and study 12 hours a day. Just like my son!",
+      "file": "sharma-cf7fec9cbde0.mp3"
     },
     {
       "npcId": "sharma",
-      "text": "Ho ho, advice toh meri dictionary mein hai! Sabse pehli baat: discipline. Tumhare papa ne bhi mujhse hi poocha tha!",
-      "key": "sharma|Ho ho, advice toh meri dictionary mein hai! Sabse pehli baat: discipline. Tumhare papa ne bhi mujhse hi poocha tha!",
-      "file": "sharma-a298927243b0.mp3"
+      "text": "Advice is my specialty! Rule number one: discipline. Even your own dad used to ask me for tips!",
+      "key": "sharma|Advice is my specialty! Rule number one: discipline. Even your own dad used to ask me for tips!",
+      "file": "sharma-f6bc83e69b73.mp3"
     },
     {
       "npcId": "sharma",
-      "text": "Beta, tum samajhdaar ho. Main tumhe ek mantra deta hoon: focus, consistency, aur mere bete jaisi neend! Chalo, aur poocho.",
-      "key": "sharma|Beta, tum samajhdaar ho. Main tumhe ek mantra deta hoon: focus, consistency, aur mere bete jaisi neend! Chalo, aur poocho.",
-      "file": "sharma-305756cb085f.mp3"
+      "text": "You are a smart kid. Here is my mantra: focus, consistency, and sleep like my son! Ask me anything else.",
+      "key": "sharma|You are a smart kid. Here is my mantra: focus, consistency, and sleep like my son! Ask me anything else.",
+      "file": "sharma-b56d61b896de.mp3"
     },
     {
       "npcId": "sharma",
-      "text": "Arre, tumne toh dil khush kar diya! Haan beta, mere bete ne mehnat ki hai. Tum bhi karo, tumhara bhi time aayega!",
-      "key": "sharma|Arre, tumne toh dil khush kar diya! Haan beta, mere bete ne mehnat ki hai. Tum bhi karo, tumhara bhi time aayega!",
-      "file": "sharma-fcee9bafbdbc.mp3"
+      "text": "Well, that really warms my heart! Yes beta, my son worked very hard. Keep going, your big break is coming too!",
+      "key": "sharma|Well, that really warms my heart! Yes beta, my son worked very hard. Keep going, your big break is coming too!",
+      "file": "sharma-2a15cd8e6d66.mp3"
     },
     {
       "npcId": "sharma",
-      "text": "Ho ho ho! Beta, tum toh samajhte ho. Aaj tak kisi ne itni dil se tareef nahi ki. Chalo, mithai laata hoon!",
-      "key": "sharma|Ho ho ho! Beta, tum toh samajhte ho. Aaj tak kisi ne itni dil se tareef nahi ki. Chalo, mithai laata hoon!",
-      "file": "sharma-b8d50924cb7e.mp3"
+      "text": "Ho ho! You truly get it. Nobody has complimented him so sincerely all evening. Let me grab you some sweets!",
+      "key": "sharma|Ho ho! You truly get it. Nobody has complimented him so sincerely all evening. Let me grab you some sweets!",
+      "file": "sharma-907121365f31.mp3"
     },
     {
       "npcId": "sharma",
-      "text": "Sach kahoon toh, tum bhi mere bete jaise ho. Thodi si mehnat aur karo, phir dekho kaise log tumhara naam lete hain!",
-      "key": "sharma|Sach kahoon toh, tum bhi mere bete jaise ho. Thodi si mehnat aur karo, phir dekho kaise log tumhara naam lete hain!",
-      "file": "sharma-1f49b35fdf6d.mp3"
+      "text": "Truth be told, you remind me of my son. Keep pushing a little harder and soon everyone will praise your name too!",
+      "key": "sharma|Truth be told, you remind me of my son. Keep pushing a little harder and soon everyone will praise your name too!",
+      "file": "sharma-49de86cc9444.mp3"
     },
     {
       "npcId": "sharma",
-      "text": "Hmm, sirf itna? Mere bete ka toh 40 LPA hai, aur woh bhi fresher ke roop mein! Beta, aur mehnat karo.",
-      "key": "sharma|Hmm, sirf itna? Mere bete ka toh 40 LPA hai, aur woh bhi fresher ke roop mein! Beta, aur mehnat karo.",
-      "file": "sharma-54a4e82db9ac.mp3"
+      "text": "Hmm, only that much? My son made 40 lakhs straight out of college! Keep working harder, beta.",
+      "key": "sharma|Hmm, only that much? My son made 40 lakhs straight out of college! Keep working harder, beta.",
+      "file": "sharma-ecaaa8b5b270.mp3"
     },
     {
       "npcId": "sharma",
-      "text": "Achha, achha, theek hai. Par Sharma ji ke bete ne pehle hi saal mein gaadi le li thi. Tumhara plan kya hai?",
-      "key": "sharma|Achha, achha, theek hai. Par Sharma ji ke bete ne pehle hi saal mein gaadi le li thi. Tumhara plan kya hai?",
-      "file": "sharma-b8f99c27171b.mp3"
+      "text": "Okay, not bad. Though my son bought a car in his very first year. What is your plan?",
+      "key": "sharma|Okay, not bad. Though my son bought a car in his very first year. What is your plan?",
+      "file": "sharma-908356662b41.mp3"
     },
     {
       "npcId": "sharma",
-      "text": "Interesting! Par package se zyada attitude matter karta hai. Mere bete ki tarah humble raho, samjhe?",
-      "key": "sharma|Interesting! Par package se zyada attitude matter karta hai. Mere bete ki tarah humble raho, samjhe?",
-      "file": "sharma-ff004630c363.mp3"
+      "text": "Interesting! Still, attitude matters more than the paycheck. Stay humble like my son, alright?",
+      "key": "sharma|Interesting! Still, attitude matters more than the paycheck. Stay humble like my son, alright?",
+      "file": "sharma-9b0763c0744f.mp3"
     },
     {
       "npcId": "sharma",
-      "text": "Haw, yeh kya tameez hai? Main toh tumhe apne bete jaisa samajhta tha. Chalo, jaao, apne kaam se kaam rakho.",
-      "key": "sharma|Haw, yeh kya tameez hai? Main toh tumhe apne bete jaisa samajhta tha. Chalo, jaao, apne kaam se kaam rakho.",
-      "file": "sharma-401bb248c7f2.mp3"
+      "text": "Excuse me, where are your manners? I only spoke to you like my own son. Go ahead, mind your own business.",
+      "key": "sharma|Excuse me, where are your manners? I only spoke to you like my own son. Go ahead, mind your own business.",
+      "file": "sharma-a821c9eee81f.mp3"
     },
     {
       "npcId": "sharma",
-      "text": "Uff! Aaj kal ke bachche baat karna nahi jaante. Theek hai, main kuch nahi bolunga.",
-      "key": "sharma|Uff! Aaj kal ke bachche baat karna nahi jaante. Theek hai, main kuch nahi bolunga.",
-      "file": "sharma-2959b1ad05bc.mp3"
+      "text": "Ugh, kids today do not know how to talk respectfully. Fine, I will not say another word.",
+      "key": "sharma|Ugh, kids today do not know how to talk respectfully. Fine, I will not say another word.",
+      "file": "sharma-a2f00def415b.mp3"
     },
     {
       "npcId": "sharma",
-      "text": "Hmm… achha. Toh, aur kya chal raha hai? Kuch naya plan?",
-      "key": "sharma|Hmm… achha. Toh, aur kya chal raha hai? Kuch naya plan?",
-      "file": "sharma-e445d9909448.mp3"
+      "text": "Hmm… okay. So what is new? Any big plans coming up?",
+      "key": "sharma|Hmm… okay. So what is new? Any big plans coming up?",
+      "file": "sharma-b116c78e7904.mp3"
     },
     {
       "npcId": "sharma",
-      "text": "Chalo, chhodo. Waise tumne Sharma ji ke bete ka LinkedIn dekha hai? Bohot impressive hai.",
-      "key": "sharma|Chalo, chhodo. Waise tumne Sharma ji ke bete ka LinkedIn dekha hai? Bohot impressive hai.",
-      "file": "sharma-b62ee95ec9eb.mp3"
+      "text": "Alright, moving on. Have you checked my son’s LinkedIn profile lately? Very impressive.",
+      "key": "sharma|Alright, moving on. Have you checked my son’s LinkedIn profile lately? Very impressive.",
+      "file": "sharma-fb462b2820d3.mp3"
     },
     {
       "npcId": "sharma",
-      "text": "Theek hai beta. Par ek baat yaad rakhna — success ka koi shortcut nahi hota.",
-      "key": "sharma|Theek hai beta. Par ek baat yaad rakhna — success ka koi shortcut nahi hota.",
-      "file": "sharma-5d94accbef2a.mp3"
+      "text": "Fair enough, beta. Just remember — there are no shortcuts to real success.",
+      "key": "sharma|Fair enough, beta. Just remember — there are no shortcuts to real success.",
+      "file": "sharma-cc7a0e1045c9.mp3"
     },
     {
       "npcId": "sushma",
-      "text": "Arre beta, kitna kamzor ho gaya hai! Baitho, main abhi garam parathe laati hoon.",
-      "key": "sushma|Arre beta, kitna kamzor ho gaya hai! Baitho, main abhi garam parathe laati hoon.",
-      "file": "sushma-31d86b193429.mp3"
+      "text": "Oh beta, you look so skinny! Sit down right now, let me bring you hot parathas.",
+      "key": "sushma|Oh beta, you look so skinny! Sit down right now, let me bring you hot parathas.",
+      "file": "sushma-4205691b11f5.mp3"
     },
     {
       "npcId": "sushma",
-      "text": "Beta, bas ek aur paratha kha lo, phir main kuch nahi bolungi. Promise!",
-      "key": "sushma|Beta, bas ek aur paratha kha lo, phir main kuch nahi bolungi. Promise!",
-      "file": "sushma-0e45fcf6c97e.mp3"
+      "text": "Just one more paratha, beta, then I will not say another word. I promise!",
+      "key": "sushma|Just one more paratha, beta, then I will not say another word. I promise!",
+      "file": "sushma-5f51d896bc4d.mp3"
     },
     {
       "npcId": "sushma",
-      "text": "Arre beta, phir aa gaye? Chalo achha hai — bhookh lagi hogi, ek garam paratha kha lo.",
-      "key": "sushma|Arre beta, phir aa gaye? Chalo achha hai — bhookh lagi hogi, ek garam paratha kha lo.",
-      "file": "sushma-7d0d2566a1aa.mp3"
+      "text": "Back again, sweetheart? You must be hungry — come take a fresh hot paratha.",
+      "key": "sushma|Back again, sweetheart? You must be hungry — come take a fresh hot paratha.",
+      "file": "sushma-e53aa7941b78.mp3"
     },
     {
       "npcId": "sushma",
-      "text": "Mera beta phir aa gaya! Ab main sirf khilaaungi, kuch nahi poochungi. Pakka!",
-      "key": "sushma|Mera beta phir aa gaya! Ab main sirf khilaaungi, kuch nahi poochungi. Pakka!",
-      "file": "sushma-1a700744d3ef.mp3"
+      "text": "My favourite kid is back! I will only feed you now, zero awkward questions. Promise!",
+      "key": "sushma|My favourite kid is back! I will only feed you now, zero awkward questions. Promise!",
+      "file": "sushma-155de9178f6a.mp3"
     },
     {
       "npcId": "sushma",
-      "text": "Arre haan, beta! Meera ne toh sirf chai banayi hai, maine toh poora bhoj lagaya hai! Ab baitho, ek plate lo.",
-      "key": "sushma|Arre haan, beta! Meera ne toh sirf chai banayi hai, maine toh poora bhoj lagaya hai! Ab baitho, ek plate lo.",
-      "file": "sushma-c69e91396831.mp3"
+      "text": "Oh yes, beta! Meera only made chai, I cooked a full feast! Come grab a plate right now.",
+      "key": "sushma|Oh yes, beta! Meera only made chai, I cooked a full feast! Come grab a plate right now.",
+      "file": "sushma-b52723161c0a.mp3"
     },
     {
       "npcId": "sushma",
-      "text": "Bas bas, itni tareef mat karo! Tumhare liye toh main roz nayi dish banau. Chalo, thoda taste karo na.",
-      "key": "sushma|Bas bas, itni tareef mat karo! Tumhare liye toh main roz nayi dish banau. Chalo, thoda taste karo na.",
-      "file": "sushma-19d228d6ab16.mp3"
+      "text": "Stop praising me so much! I would happily cook something new for you every day. Come taste it.",
+      "key": "sushma|Stop praising me so much! I would happily cook something new for you every day. Come taste it.",
+      "file": "sushma-72cdc863effb.mp3"
     },
     {
       "npcId": "sushma",
-      "text": "Catering toh meri hobby hai, beta! Par tumne kuch khaya hi nahi. Yeh toh galat baat hai.",
-      "key": "sushma|Catering toh meri hobby hai, beta! Par tumne kuch khaya hi nahi. Yeh toh galat baat hai.",
-      "file": "sushma-c3d661921ad4.mp3"
+      "text": "Feeding people is my hobby, beta! You have barely touched a bite. That is simply not allowed.",
+      "key": "sushma|Feeding people is my hobby, beta! You have barely touched a bite. That is simply not allowed.",
+      "file": "sushma-b0ff06991682.mp3"
     },
     {
       "npcId": "sushma",
-      "text": "Bas ek?! Arre, ek paratha toh chidiya ka khaana hai! Chalo, do kha lo, phir main kuch nahi bolungi.",
-      "key": "sushma|Bas ek?! Arre, ek paratha toh chidiya ka khaana hai! Chalo, do kha lo, phir main kuch nahi bolungi.",
-      "file": "sushma-ddf49c9d590d.mp3"
+      "text": "Just one? That is barely a bird’s portion! Eat two, and then I will stop bugging you.",
+      "key": "sushma|Just one? That is barely a bird’s portion! Eat two, and then I will stop bugging you.",
+      "file": "sushma-0208b04abaa8.mp3"
     },
     {
       "npcId": "sushma",
-      "text": "Theek hai beta, tumhari marzi. Par ek katori dal aur le lo, warna main bura maanungi.",
-      "key": "sushma|Theek hai beta, tumhari marzi. Par ek katori dal aur le lo, warna main bura maanungi.",
-      "file": "sushma-70b8f87b6e30.mp3"
+      "text": "Alright beta, your call. At least take one small bowl of curry so I do not feel bad.",
+      "key": "sushma|Alright beta, your call. At least take one small bowl of curry so I do not feel bad.",
+      "file": "sushma-96068ae63748.mp3"
     },
     {
       "npcId": "sushma",
-      "text": "Achha, pet bhar gaya? Chalo, tiffin mein pack kar deti hoon. Ghar pe kha lena.",
-      "key": "sushma|Achha, pet bhar gaya? Chalo, tiffin mein pack kar deti hoon. Ghar pe kha lena.",
-      "file": "sushma-f0a02ec249a3.mp3"
+      "text": "Full already? Fine, I will pack a tiffin box so you can eat it at home later.",
+      "key": "sushma|Full already? Fine, I will pack a tiffin box so you can eat it at home later.",
+      "file": "sushma-09f03990c951.mp3"
     },
     {
       "npcId": "sushma",
-      "text": "Arre, recipe?! Beta, secret toh yeh hai ki atta chhaan ke lagao aur makkhan mein ghee zyada daalo! Tumhare liye main likhkar de dungi.",
-      "key": "sushma|Arre, recipe?! Beta, secret toh yeh hai ki atta chhaan ke lagao aur makkhan mein ghee zyada daalo! Tumhare liye main likhkar de dungi.",
-      "file": "sushma-61b524512397.mp3"
+      "text": "The secret? Sift the flour twice and never be shy with the ghee! I will write down the recipe for you.",
+      "key": "sushma|The secret? Sift the flour twice and never be shy with the ghee! I will write down the recipe for you.",
+      "file": "sushma-d8321f57b5d4.mp3"
     },
     {
       "npcId": "sushma",
-      "text": "Recipe toh meri amma se aayi hai, beta. Par tum bhi kamaal ho, poochne ki himmat ki! Chalo, ek paratha aur lo.",
-      "key": "sushma|Recipe toh meri amma se aayi hai, beta. Par tum bhi kamaal ho, poochne ki himmat ki! Chalo, ek paratha aur lo.",
-      "file": "sushma-77570cac3bd4.mp3"
+      "text": "That recipe came straight from my grandmother! How sweet of you to ask. Here, take one more paratha.",
+      "key": "sushma|That recipe came straight from my grandmother! How sweet of you to ask. Here, take one more paratha.",
+      "file": "sushma-c02d6be562a5.mp3"
     },
     {
       "npcId": "sushma",
-      "text": "Raat ko bas chini mat daalna, beta! Baaki sab simple hai. Ab chalo, khud bhi banao aur mujhe bhi khilana!",
-      "key": "sushma|Raat ko bas chini mat daalna, beta! Baaki sab simple hai. Ab chalo, khud bhi banao aur mujhe bhi khilana!",
-      "file": "sushma-70cb428065ed.mp3"
+      "text": "Just skip the sugar at night and keep the dough soft! Now go make it yourself and invite me over!",
+      "key": "sushma|Just skip the sugar at night and keep the dough soft! Now go make it yourself and invite me over!",
+      "file": "sushma-eb59ddf151c9.mp3"
     },
     {
       "npcId": "sushma",
-      "text": "Arre, mere haath ka khana?! Beta, tum toh dil jeet loge! Ruko, abhi garam garam do aur laati hoon.",
-      "key": "sushma|Arre, mere haath ka khana?! Beta, tum toh dil jeet loge! Ruko, abhi garam garam do aur laati hoon.",
-      "file": "sushma-e8782e06615e.mp3"
+      "text": "You really love my cooking? Oh beta, you just melted my heart! Wait, I am bringing two hot ones right now.",
+      "key": "sushma|You really love my cooking? Oh beta, you just melted my heart! Wait, I am bringing two hot ones right now.",
+      "file": "sushma-6c02a81f24a0.mp3"
     },
     {
       "npcId": "sushma",
-      "text": "Bas bas, sharminda mat karo! Tum itne pyaar se khaate ho toh mujhe aur banane ka mann karta hai.",
-      "key": "sushma|Bas bas, sharminda mat karo! Tum itne pyaar se khaate ho toh mujhe aur banane ka mann karta hai.",
-      "file": "sushma-c6249dfc7da7.mp3"
+      "text": "Stop making me blush! When you eat with such joy, I just want to keep cooking forever.",
+      "key": "sushma|Stop making me blush! When you eat with such joy, I just want to keep cooking forever.",
+      "file": "sushma-cdc1a9edcd16.mp3"
     },
     {
       "npcId": "sushma",
-      "text": "Bhagwan kare tumhara pet kabhi khali na ho! Chalo, ek aur paratha, aur thodi si kheer bhi.",
-      "key": "sushma|Bhagwan kare tumhara pet kabhi khali na ho! Chalo, ek aur paratha, aur thodi si kheer bhi.",
-      "file": "sushma-fd823074315a.mp3"
+      "text": "May your plate never be empty, beta! Here is another paratha, plus a little sweet pudding.",
+      "key": "sushma|May your plate never be empty, beta! Here is another paratha, plus a little sweet pudding.",
+      "file": "sushma-6ef84abac9be.mp3"
     },
     {
       "npcId": "sushma",
-      "text": "Arre, itna khaana chhodo, pehle thoda paani piyo! Par haan, tumhari baat sunkar achha laga. Aur khao!",
-      "key": "sushma|Arre, itna khaana chhodo, pehle thoda paani piyo! Par haan, tumhari baat sunkar achha laga. Aur khao!",
-      "file": "sushma-fd7aa3f5a73a.mp3"
+      "text": "Whoa, slow down and drink some water first! I am glad you are opening up though. Now eat more!",
+      "key": "sushma|Whoa, slow down and drink some water first! I am glad you are opening up though. Now eat more!",
+      "file": "sushma-69ed612e0ca3.mp3"
     },
     {
       "npcId": "sushma",
-      "text": "Beta, package-vaackage sab baad mein. Pehle pet toh bharo! Ye lo, garam paratha.",
-      "key": "sushma|Beta, package-vaackage sab baad mein. Pehle pet toh bharo! Ye lo, garam paratha.",
-      "file": "sushma-bd91f81577c2.mp3"
+      "text": "Salary this, salary that — all of it can wait! First fill your stomach. Here, fresh paratha.",
+      "key": "sushma|Salary this, salary that — all of it can wait! First fill your stomach. Here, fresh paratha.",
+      "file": "sushma-5798fa519274.mp3"
     },
     {
       "npcId": "sushma",
-      "text": "Hmm, achha beta. Toh kaam achha chal raha hai? Bas apna khayal rakhna, khaana time pe khaana.",
-      "key": "sushma|Hmm, achha beta. Toh kaam achha chal raha hai? Bas apna khayal rakhna, khaana time pe khaana.",
-      "file": "sushma-db09b074e1ca.mp3"
+      "text": "Good to hear things are moving, beta. Just take care of yourself and never skip dinner.",
+      "key": "sushma|Good to hear things are moving, beta. Just take care of yourself and never skip dinner.",
+      "file": "sushma-b4dc9609d678.mp3"
     },
     {
       "npcId": "sushma",
-      "text": "Arre, mere parathe ko mana kar rahe ho? Chalo koi baat nahi, beta. Bhookh lage toh yaad karna.",
-      "key": "sushma|Arre, mere parathe ko mana kar rahe ho? Chalo koi baat nahi, beta. Bhookh lage toh yaad karna.",
-      "file": "sushma-f16ebe873fb8.mp3"
+      "text": "Saying no to my parathas? Well, alright beta. Come find me whenever you get hungry.",
+      "key": "sushma|Saying no to my parathas? Well, alright beta. Come find me whenever you get hungry.",
+      "file": "sushma-f0d41e23f21f.mp3"
     },
     {
       "npcId": "sushma",
-      "text": "Haw, itna rudely mat bolo! Main toh tumhare liye hi bana rahi thi. Theek hai, jaao.",
-      "key": "sushma|Haw, itna rudely mat bolo! Main toh tumhare liye hi bana rahi thi. Theek hai, jaao.",
-      "file": "sushma-18f5b44d723c.mp3"
+      "text": "Oh, no need to snap! I was only cooking for you. Go ahead then.",
+      "key": "sushma|Oh, no need to snap! I was only cooking for you. Go ahead then.",
+      "file": "sushma-f9644a4be607.mp3"
     },
     {
       "npcId": "sushma",
-      "text": "Hmm, achha beta. Aur ek paratha lo na, sirf ek?",
-      "key": "sushma|Hmm, achha beta. Aur ek paratha lo na, sirf ek?",
-      "file": "sushma-6639d3cb0419.mp3"
+      "text": "Hmm, alright beta. Just one more paratha, please?",
+      "key": "sushma|Hmm, alright beta. Just one more paratha, please?",
+      "file": "sushma-54d863512086.mp3"
     },
     {
       "npcId": "sushma",
-      "text": "Tumhari mummy ne bataya tha ki tum kaam mein busy ho. Par khana toh time pe khao, beta.",
-      "key": "sushma|Tumhari mummy ne bataya tha ki tum kaam mein busy ho. Par khana toh time pe khao, beta.",
-      "file": "sushma-4448a8999046.mp3"
+      "text": "Your mom told me you have been busy. Make sure you eat on time, okay?",
+      "key": "sushma|Your mom told me you have been busy. Make sure you eat on time, okay?",
+      "file": "sushma-e3e42cba9a8b.mp3"
     },
     {
       "npcId": "sushma",
-      "text": "Chalo, thoda paani piyo. Aur haan, yeh samose taste karke batao!",
-      "key": "sushma|Chalo, thoda paani piyo. Aur haan, yeh samose taste karke batao!",
-      "file": "sushma-7a8c7bc4448e.mp3"
+      "text": "Take a sip of water. And taste these fresh samosas for me!",
+      "key": "sushma|Take a sip of water. And taste these fresh samosas for me!",
+      "file": "sushma-5720c299e2d9.mp3"
     },
     {
       "npcId": "riya",
-      "text": "Oh good, tu bhi phas gaya. Sun, main ek hi baar bacha sakti hoon — bata, kya plan hai?",
-      "key": "riya|Oh good, tu bhi phas gaya. Sun, main ek hi baar bacha sakti hoon — bata, kya plan hai?",
-      "file": "riya-32bad8340229.mp3"
+      "text": "Oh good, you are trapped too. Listen, I can only bail you out once — what is the plan?",
+      "key": "riya|Oh good, you are trapped too. Listen, I can only bail you out once — what is the plan?",
+      "file": "riya-8b9951138a68.mp3"
     },
     {
       "npcId": "riya",
-      "text": "Tu toh pro nikla! Chalo, dinner tak zinda rahe toh baad mein ice cream.",
-      "key": "riya|Tu toh pro nikla! Chalo, dinner tak zinda rahe toh baad mein ice cream.",
-      "file": "riya-6ab69bd37f68.mp3"
+      "text": "Okay, you are officially a pro! Survive until dinner and I owe you ice cream.",
+      "key": "riya|Okay, you are officially a pro! Survive until dinner and I owe you ice cream.",
+      "file": "riya-27fd32bf83c9.mp3"
     },
     {
       "npcId": "riya",
-      "text": "Done! Meera Aunty ko maine “Rohan ka mock test” ke chakkar mein bhej diya. Nikal jaa ab, jaldi!",
-      "key": "riya|Done! Meera Aunty ko maine “Rohan ka mock test” ke chakkar mein bhej diya. Nikal jaa ab, jaldi!",
-      "file": "riya-179fb22593ab.mp3"
+      "text": "Done! I just asked Meera Aunty about Rohan’s mock test score. Run while you can!",
+      "key": "riya|Done! I just asked Meera Aunty about Rohan’s mock test score. Run while you can!",
+      "file": "riya-bbcf486694d2.mp3"
     },
     {
       "npcId": "riya",
-      "text": "Ek minute… “Aunty, Rohan ka result aa gaya kya?” Boom. Poora khandaan idhar mud gaya. Tu nikal!",
-      "key": "riya|Ek minute… “Aunty, Rohan ka result aa gaya kya?” Boom. Poora khandaan idhar mud gaya. Tu nikal!",
-      "file": "riya-1b90474cf8a6.mp3"
+      "text": "Watch this… “Aunty, did Rohan’s results come out?” Boom. Whole living room distracted. Go!",
+      "key": "riya|Watch this… “Aunty, did Rohan’s results come out?” Boom. Whole living room distracted. Go!",
+      "file": "riya-d47c96e7ab29.mp3"
     },
     {
       "npcId": "riya",
-      "text": "Main Sharma ji ko bolke aayi ki Meera Aunty unke tamatar ke baare mein kuch keh rahi thi. Chaos, baby. Jaa!",
-      "key": "riya|Main Sharma ji ko bolke aayi ki Meera Aunty unke tamatar ke baare mein kuch keh rahi thi. Chaos, baby. Jaa!",
-      "file": "riya-73536a478405.mp3"
+      "text": "I told Sharma ji that Meera Aunty questioned his tomatoes. Pure chaos. Slip away now!",
+      "key": "riya|I told Sharma ji that Meera Aunty questioned his tomatoes. Pure chaos. Slip away now!",
+      "file": "riya-f96dbd29d01e.mp3"
     },
     {
       "npcId": "riya",
-      "text": "Sun, jiski heat sabse zyada hai usse pehle sambhal. Baaki apne aap thande pad jaayenge.",
-      "key": "riya|Sun, jiski heat sabse zyada hai usse pehle sambhal. Baaki apne aap thande pad jaayenge.",
-      "file": "riya-e138e20fe7c3.mp3"
+      "text": "Go calm whoever has the highest heat right now. The rest will cool down fast.",
+      "key": "riya|Go calm whoever has the highest heat right now. The rest will cool down fast.",
+      "file": "riya-1c091caf4a38.mp3"
     },
     {
       "npcId": "riya",
-      "text": "Peeche dekh, Meera Aunty aa rahi hai! …Just kidding. Thoda sa.",
-      "key": "riya|Peeche dekh, Meera Aunty aa rahi hai! …Just kidding. Thoda sa.",
-      "file": "riya-2e935a9aeed3.mp3"
+      "text": "Look behind you, Meera Aunty is coming! …Just kidding. Mostly.",
+      "key": "riya|Look behind you, Meera Aunty is coming! …Just kidding. Mostly.",
+      "file": "riya-5b74e39ddb41.mp3"
     },
     {
       "npcId": "riya",
-      "text": "Boundary? Wah, beta grow up ho rahe ho. Chalo, main bhi try karti hoon.",
-      "key": "riya|Boundary? Wah, beta grow up ho rahe ho. Chalo, main bhi try karti hoon.",
-      "file": "riya-b45f2a06a0c5.mp3"
+      "text": "Setting boundaries? Look at you growing up. Maybe I should try that too.",
+      "key": "riya|Setting boundaries? Look at you growing up. Maybe I should try that too.",
+      "file": "riya-ee810728ccfb.mp3"
     },
     {
       "npcId": "riya",
-      "text": "Mujhse baat mat kar, warna dono pakde jaayenge. Par haan, sun rahi hoon.",
-      "key": "riya|Mujhse baat mat kar, warna dono pakde jaayenge. Par haan, sun rahi hoon.",
-      "file": "riya-3840346e9acf.mp3"
+      "text": "Do not stare at me too long or they will corner both of us. Still listening though!",
+      "key": "riya|Do not stare at me too long or they will corner both of us. Still listening though!",
+      "file": "riya-58e3229e6b36.mp3"
     },
     {
       "npcId": "riya",
-      "text": "Arre, itna emotional mat ho. Main toh bas apna bachpan wapas la rahi thi. Chalo, dinner tak saath hain.",
-      "key": "riya|Arre, itna emotional mat ho. Main toh bas apna bachpan wapas la rahi thi. Chalo, dinner tak saath hain.",
-      "file": "riya-bb1b4394bb63.mp3"
+      "text": "Stop getting emotional on me! We are in this together until dinner.",
+      "key": "riya|Stop getting emotional on me! We are in this together until dinner.",
+      "file": "riya-7d3eeb97fb89.mp3"
     },
     {
       "npcId": "riya",
-      "text": "Thanks mat bol, yaar. Bas next function mein tu mujhe bacha lena. Deal?",
-      "key": "riya|Thanks mat bol, yaar. Bas next function mein tu mujhe bacha lena. Deal?",
-      "file": "riya-06cccdf1687a.mp3"
+      "text": "Do not thank me yet — just save me at the next family party. Deal?",
+      "key": "riya|Do not thank me yet — just save me at the next family party. Deal?",
+      "file": "riya-422b4cb1f56f.mp3"
     },
     {
       "npcId": "riya",
-      "text": "Aww, sharminda kar diya. Chal, ek plate samose lete hain, phir Meera Aunty se bachna hai.",
-      "key": "riya|Aww, sharminda kar diya. Chal, ek plate samose lete hain, phir Meera Aunty se bachna hai.",
-      "file": "riya-a031e80b94cc.mp3"
+      "text": "Okay, that was actually sweet. Let us grab samosas before Meera Aunty spots us.",
+      "key": "riya|Okay, that was actually sweet. Let us grab samosas before Meera Aunty spots us.",
+      "file": "riya-724911d0b6a4.mp3"
     },
     {
       "npcId": "riya",
-      "text": "Bro, itna sach mat bol. Aunty log isi ke liye baithe hain. Chalo, ab sambhal ke.",
-      "key": "riya|Bro, itna sach mat bol. Aunty log isi ke liye baithe hain. Chalo, ab sambhal ke.",
-      "file": "riya-3139e29403dc.mp3"
+      "text": "Bro, do not tell them the actual truth! The aunties feed off honesty. Be careful!",
+      "key": "riya|Bro, do not tell them the actual truth! The aunties feed off honesty. Be careful!",
+      "file": "riya-31f54388b982.mp3"
     },
     {
       "npcId": "riya",
-      "text": "Ouch, mujh par hi? Sach mein? Chalo, apna kaam khud dekhna phir.",
-      "key": "riya|Ouch, mujh par hi? Sach mein? Chalo, apna kaam khud dekhna phir.",
-      "file": "riya-966a50efcf54.mp3"
+      "text": "Ouch, friendly fire? Seriously? Fine, handle them yourself then.",
+      "key": "riya|Ouch, friendly fire? Seriously? Fine, handle them yourself then.",
+      "file": "riya-fffbce6f51d5.mp3"
     },
     {
       "npcId": "riya",
-      "text": "Hmm… interesting. Par yaad rakhna, Meera Aunty ko Rohan ki baat karke deflect karna.",
-      "key": "riya|Hmm… interesting. Par yaad rakhna, Meera Aunty ko Rohan ki baat karke deflect karna.",
-      "file": "riya-0ddd4bdfcfdc.mp3"
+      "text": "Tip: ask Meera Aunty about Rohan to lower the heat fast.",
+      "key": "riya|Tip: ask Meera Aunty about Rohan to lower the heat fast.",
+      "file": "riya-b11f22971aee.mp3"
     },
     {
       "npcId": "riya",
-      "text": "Sun, Khana Aunty safe hai. Baaki sab se boundary ke saath baat karna. Aur fake call ka option hai na?",
-      "key": "riya|Sun, Khana Aunty safe hai. Baaki sab se boundary ke saath baat karna. Aur fake call ka option hai na?",
-      "file": "riya-bc4c6cd77d68.mp3"
+      "text": "Stick close to Sushma Aunty — she is safe. And remember you have one fake call ready.",
+      "key": "riya|Stick close to Sushma Aunty — she is safe. And remember you have one fake call ready.",
+      "file": "riya-e6f21d0925a9.mp3"
     },
     {
       "npcId": "riya",
-      "text": "Main yahan hoon na. Ek distraction ready hai, jab zaroorat ho tab bolna.",
-      "key": "riya|Main yahan hoon na. Ek distraction ready hai, jab zaroorat ho tab bolna.",
-      "file": "riya-a4b656afc474.mp3"
+      "text": "I am right here. Say the word whenever you need my one distraction.",
+      "key": "riya|I am right here. Say the word whenever you need my one distraction.",
+      "file": "riya-bb1cf819b1a2.mp3"
     },
     {
       "npcId": "riya",

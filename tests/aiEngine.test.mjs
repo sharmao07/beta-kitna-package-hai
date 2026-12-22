@@ -211,7 +211,7 @@ test('Riya tips point at the hottest relative and her distraction cools the room
     userText: 'kya karna chahiye?',
     state: baseState({ interests: { meera: 10, rajesh: 12, sharma: 8, sushma: 5, riya: 0 } }),
   });
-  assert.match(calm.reply, /shant/i);
+  assert.match(calm.reply, /calm/i);
 
   const distract = fallbackReply({ npcId: 'riya', action: 'ally_distract', userText: 'distraction', state: baseState() });
   assert.equal(distract.intent, 'ally_distract');
