@@ -7,6 +7,7 @@ import '@fontsource/dm-sans/latin-500.css';
 import '@fontsource/dm-sans/latin-600.css';
 import '@fontsource/dm-sans/latin-700.css';
 import './style.css';
+import { inject } from '@vercel/analytics';
 import { Game } from './game/Game.js';
 
 function showFatal(message) {
@@ -34,6 +35,9 @@ function hasWebGL() {
 }
 
 function boot() {
+  // Initialize Vercel Analytics
+  inject();
+  
   if (!hasWebGL()) {
     showFatal('This game needs WebGL. Try a recent Chrome, Edge, Firefox or Safari with hardware acceleration on.');
     return;
