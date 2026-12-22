@@ -282,6 +282,15 @@ function makeHead(look) {
   const eyeL = makeEye(-0.09);
   const eyeR = makeEye(0.09);
 
+  // Soft upper eyelashes for female characters (subtle, warm, expressive).
+  if (look.style === 'saree' || look.style === 'hoodie') {
+    const lashMat = mat(0x1b1210, { roughness: 0.7 });
+    for (const side of [-1, 1]) {
+      const lash = add(head, torus(0.043, 0.0052, lashMat, Math.PI * 0.78, 6, 14), [side * 0.09, 1.714, 0.242], [0.05, 0, Math.PI * 0.11], [1.02, 0.92, 0.5], false);
+      lash.rotation.z += side * -0.06;
+    }
+  }
+
   // Eyelids (thin skin strips that close when blinking / unimpressed)
   const lidMat = mat(shade(look.skin, 0.94), { roughness: 0.8 });
   const lidL = add(head, box(0.092, 0.015, 0.034, lidMat), [-0.09, 1.744, 0.222], [0, 0, 0.02], [1, 1, 1], false);
@@ -375,10 +384,39 @@ function makeHead(look) {
   }
 
   if (look.ponytail) {
-    add(head, sphere(0.095, hairMat, 18, 12), [0, 1.77, -0.235], [0.35, 0, 0], [0.9, 0.9, 1.0]);
-    add(head, torus(0.06, 0.022, mat(0xf2a93b, { roughness: 0.6 }), Math.PI * 2, 8, 20), [0.015, 1.74, -0.262], [0.4, 0, -0.12]);
-    add(head, limb(0.068, 0.3, hairMat, 14), [0.045, 1.53, -0.275], [0.28, 0, -0.16], [1, 1, 0.92]);
-    add(head, sphere(0.05, hairLight, 14, 10), [0.072, 1.4, -0.292], [0.28, 0, 0], [0.86, 1.25, 0.82]);
+    // Back volume + side-draped ponytail visible from the front!
+    add(head, sphere(0.11, hairMat, 20, 14), [0, 1.77, -0.22], [0.3, 0, 0], [1.05, 0.95, 1.0]);
+    // Coral-gold scrunchie at the tie
+    add(head, torus(0.064, 0.022, mat(0xe85d75, { roughness: 0.55 }), Math.PI * 2, 8, 20), [0.09, 1.73, -0.22], [0.35, 0.4, -0.2]);
+    // Flowing side ponytail peeking past her right/left shoulder
+    const ponyPts = [
+      new THREE.Vector3(0.11, 1.73, -0.21),
+      new THREE.Vector3(0.22, 1.62, -0.11),
+      new THREE.Vector3(0.255, 1.46, 0.01),
+      new THREE.Vector3(0.23, 1.32, 0.08),
+    ];
+    const ponyMesh = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ponyPts), 22, 0.056, 10, false), hairMat);
+    ponyMesh.castShadow = true;
+    head.add(ponyMesh);
+    add(head, sphere(0.05, hairLight, 14, 10), [0.23, 1.31, 0.085], [0.15, 0, 0.1], [0.9, 1.2, 0.85]);
+
+    // Soft side-swept curtain bangs & face-framing long hair strands
+    for (const side of [-1, 1]) {
+      const bangPts = [
+        new THREE.Vector3(side * 0.05, 1.885, 0.16),
+        new THREE.Vector3(side * 0.16, 1.82, 0.165),
+        new THREE.Vector3(side * 0.225, 1.69, 0.095),
+        new THREE.Vector3(side * 0.22, 1.51, 0.065),
+      ];
+      const strand = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(bangPts), 18, 0.038, 8, false), hairMat);
+      strand.castShadow = true;
+      head.add(strand);
+      // Small delicate gold hoop earrings
+      const goldHoop = mat(0xe6b450, { roughness: 0.28, metalness: 0.55 });
+      add(head, new THREE.Mesh(new THREE.TorusGeometry(0.024, 0.006, 6, 16), goldHoop), [side * 0.268, 1.592, 0.015], [0, side * 0.3, 0], [1, 1.05, 1], false);
+    }
+    // Cute tiny hair clip on her bangs
+    add(head, box(0.05, 0.016, 0.014, mat(0xe85d75, { roughness: 0.4 })), [-0.145, 1.835, 0.19], [0.22, -0.35, -0.25], [1, 1, 1], false);
   }
 
   // Bindi + earrings
