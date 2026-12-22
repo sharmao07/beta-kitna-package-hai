@@ -662,8 +662,8 @@ function dressKurta(group, look) {
   // Pocket square.
   const psX = 0.108;
   add(group, box(0.05, 0.046, 0.018, gold), [psX, 1.285, frontZ(jacketProfile, 1.285, psX, 0.8, 0.012)], [0.06, 0, -0.18]);
-  // Neck.
-  add(group, sphere(0.08, skin, 16, 12), [0, 1.405, 0.135], [0, 0, 0], [1.02, 0.68, 0.46]);
+  // Neck base seated cleanly into the collar (no forward blob).
+  add(group, sphere(0.08, skin, 16, 12), [0, 1.41, 0.015], [0, 0, 0], [1.0, 0.62, 0.9]);
 
   return { sleeveMat: outfit, cuffMat: jacket, sleeveRadius: 0.07 };
 }
@@ -720,8 +720,8 @@ function dressVest(group, look) {
     const y = 1.14 - i * 0.08;
     add(group, sphere(0.014, dark, 10, 8), [0, y, frontZ(vestProfile, y, 0, 0.81, 0.012)]);
   }
-  // Neck.
-  add(group, sphere(0.08, skin, 16, 12), [0, 1.405, 0.135], [0, 0, 0], [1.02, 0.68, 0.46]);
+  // Neck base seated cleanly into the collar (no forward blob).
+  add(group, sphere(0.08, skin, 16, 12), [0, 1.41, 0.015], [0, 0, 0], [1.0, 0.62, 0.9]);
   // Gold lapel pin.
   add(group, sphere(0.016, gold, 10, 8), [0.118, 1.235, frontZ(vestProfile, 1.235, 0.118, 0.81, 0.012)], [0, 0, 0], [1, 1, 0.5], false);
 
@@ -761,24 +761,24 @@ function dressHoodie(group, look) {
   add(group, lathe(bodyProfile, hoodie, 0.82, 34), [0, 0, 0]);
   // Ribbed hem band.
   add(group, lathe([[0.333, 0.556], [0.336, 0.586], [0.331, 0.622]], hoodieDark, 0.825, 34), [0, 0, 0]);
-  // Kangaroo pocket + slanted hand openings.
-  add(group, box(0.25, 0.12, 0.03, hoodieDark), [0, 0.8, frontZ(bodyProfile, 0.8, 0, 0.82, 0.008)]);
-  add(group, box(0.022, 0.135, 0.034, hoodieDarker), [-0.126, 0.815, frontZ(bodyProfile, 0.815, -0.126, 0.82, 0.011)], [0.02, 0, -0.34]);
-  add(group, box(0.022, 0.135, 0.034, hoodieDarker), [0.126, 0.815, frontZ(bodyProfile, 0.815, 0.126, 0.82, 0.011)], [0.02, 0, 0.34]);
+  // Kangaroo pocket + slanted hand openings (seated proud of the hoodie surface).
+  add(group, box(0.25, 0.12, 0.026, hoodieDark), [0, 0.8, frontZ(bodyProfile, 0.8, 0, 0.82, 0.024)], [0, 0, 0], [1, 1, 1], false);
+  add(group, box(0.022, 0.135, 0.028, hoodieDarker), [-0.122, 0.812, frontZ(bodyProfile, 0.812, -0.122, 0.82, 0.03)], [0.02, 0, -0.32], [1, 1, 1], false);
+  add(group, box(0.022, 0.135, 0.028, hoodieDarker), [0.122, 0.812, frontZ(bodyProfile, 0.812, 0.122, 0.82, 0.03)], [0.02, 0, 0.32], [1, 1, 1], false);
 
-  // Hood folded around the neck + drawstrings.
+  // Hood folded around the neck + drawstrings (outside the rounded chest).
   add(group, sphere(0.16, hoodieDark, 24, 16), [0, 1.3, -0.145], [0.25, 0, 0], [1.22, 0.76, 0.72]);
   add(group, torus(0.135, 0.058, hoodieDark, Math.PI, 10, 24), [0, 1.34, -0.03], [Math.PI / 2, 0, 0], [1.15, 1, 1]);
   for (const side of [-1, 1]) {
-    add(group, cylinder(0.009, 0.009, 0.2, cream, 8), [side * 0.052, 1.2, frontZ(bodyProfile, 1.2, side * 0.052, 0.82, 0.012)], [0.06, 0, -side * 0.02]);
-    add(group, sphere(0.014, hoodieDark, 8, 6), [side * 0.054, 1.098, frontZ(bodyProfile, 1.098, 0.054, 0.82, 0.014)]);
+    add(group, cylinder(0.0085, 0.0085, 0.19, cream, 8), [side * 0.054, 1.22, frontZ(bodyProfile, 1.22, side * 0.054, 0.82, 0.028)], [0.18, 0, -side * 0.02], [1, 1, 1], false);
+    add(group, sphere(0.013, hoodieDark, 8, 6), [side * 0.056, 1.125, frontZ(bodyProfile, 1.125, side * 0.056, 0.82, 0.038)], [0, 0, 0], [1, 1, 1], false);
   }
   // Chest badge.
   const badgeX = 0.14;
-  add(group, sphere(0.03, blue, 14, 10), [badgeX, 1.25, frontZ(bodyProfile, 1.25, badgeX, 0.82, 0.008)], [0.02, 0, 0], [1, 1, 0.24], false);
-  add(group, sphere(0.016, mat(0xf6c453, { roughness: 0.5 }), 12, 8), [badgeX, 1.25, frontZ(bodyProfile, 1.25, badgeX, 0.82, 0.017)], [0.02, 0, 0], [1, 1, 0.24], false);
-  // Neckline.
-  add(group, sphere(0.072, skin, 16, 12), [0, 1.405, 0.125], [0, 0, 0], [1.02, 0.68, 0.46]);
+  add(group, sphere(0.03, blue, 14, 10), [badgeX, 1.25, frontZ(bodyProfile, 1.25, badgeX, 0.82, 0.018)], [0.02, 0, 0], [1, 1, 0.24], false);
+  add(group, sphere(0.016, mat(0xf6c453, { roughness: 0.5 }), 12, 8), [badgeX, 1.25, frontZ(bodyProfile, 1.25, badgeX, 0.82, 0.026)], [0.02, 0, 0], [1, 1, 0.24], false);
+  // Neck base seated cleanly into the collar (no forward blob).
+  add(group, sphere(0.074, skin, 16, 12), [0, 1.41, 0.015], [0, 0, 0], [1.0, 0.62, 0.9]);
 
   return { sleeveMat: hoodie, cuffMat: hoodieDark, sleeveRadius: 0.076 };
 }
@@ -844,7 +844,7 @@ export function createRelative(def) {
     rightRig.baseElbowX = 0;
     rightRig.shoulder.rotation.set(-1.05, 0.1, 0.3);
     const phoneMat = mat(0x1a1c22, { roughness: 0.35 });
-    const phone = add(rightRig.shoulder, box(0.095, 0.18, 0.016, phoneMat), [0, -0.58, 0.07], [-0.2, 0.1, 0.05]);
+    const phone = add(rightRig.shoulder, box(0.088, 0.165, 0.015, phoneMat), [0.01, -0.585, 0.11], [-0.45, 0.12, 0.08]);
     const screen = add(phone, box(0.078, 0.145, 0.004, mat(0x8ecae6, { roughness: 0.25, emissive: 0x4aa8d8, emissiveIntensity: 1.5 })), [0, 0, 0.011]);
     screen.castShadow = false;
   }

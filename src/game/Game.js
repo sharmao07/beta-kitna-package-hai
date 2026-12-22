@@ -891,7 +891,11 @@ export class Game {
   }
 
   onMouseUp() {
+    const wasTap = this.drag.active && !this.drag.moved;
     this.drag.active = false;
+    if (wasTap && !this.isTouch && this.phase === 'playing' && !this.paused && !this.fakeCall.active && !this.pointerLocked) {
+      if (this.candidate) this.interact();
+    }
   }
 
   look(dYaw, dPitch) {
@@ -1668,6 +1672,7 @@ export class Game {
     this.dialogueBusy = false;
     this.dialogueNpc = null;
     this.viewEase = null;
+    this.ignoreUnlockUntil = performance.now() + 900;
     if (this.phase === 'dialogue') this.phase = 'playing';
     document.body.classList.remove('is-dialog');
     this.dom.dialogue?.classList.add('is-hidden');
@@ -1685,6 +1690,7 @@ export class Game {
     if (relock && !silent && !this.isTouch && this.phase === 'playing' && !this.fakeCall.active && !this.paused) {
       this.requestLock();
     }
+    this.candidate = this.findCandidate?.() || this.candidate;
     this.updatePromptAndCrosshair();
   }
 
