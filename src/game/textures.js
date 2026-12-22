@@ -326,40 +326,40 @@ export function certificateTexture() {
 
   ctx.fillStyle = '#7a2234';
   ctx.textAlign = 'center';
-  ctx.font = '700 25px Georgia, serif';
-  ctx.fillText('THE SHARMA JI FAMILY IS PROUD TO ANNOUNCE', W / 2, 92);
-  ctx.fillStyle = '#211815';
-  ctx.font = '900 62px Georgia, serif';
-  ctx.fillText('SHARMA JI KA BETA', W / 2, 174);
-  ctx.fillStyle = '#c58a2e';
-  ctx.fillRect(130, 194, W - 260, 4);
-  ctx.fillStyle = '#211815';
-  ctx.font = '700 37px Georgia, serif';
-  ctx.fillText('40 LPA  •  IIM  •  FOREIGN TRIP', W / 2, 256);
-  ctx.font = 'italic 26px Georgia, serif';
-  ctx.fillStyle = '#5c4134';
-  ctx.fillText('“Beta, thoda Sharma ji ke bete se seekho.”', W / 2, 316);
   ctx.font = '700 20px Georgia, serif';
+  ctx.fillText('THE SHARMA JI FAMILY IS PROUD TO ANNOUNCE', W / 2, 92, 510);
+  ctx.fillStyle = '#211815';
+  ctx.font = '900 46px Georgia, serif';
+  ctx.fillText('SHARMA JI KA BETA', W / 2, 166, 510);
+  ctx.fillStyle = '#c58a2e';
+  ctx.fillRect(110, 188, W - 220, 4);
+  ctx.fillStyle = '#211815';
+  ctx.font = '700 30px Georgia, serif';
+  ctx.fillText('40 LPA  •  IIM  •  FOREIGN TRIP', W / 2, 248, 510);
+  ctx.font = 'italic 23px Georgia, serif';
+  ctx.fillStyle = '#5c4134';
+  ctx.fillText('“Beta, thoda Sharma ji ke bete se seekho.”', W / 2, 306, 510);
+  ctx.font = '700 15px Georgia, serif';
   ctx.fillStyle = '#7a2234';
-  ctx.fillText('— ACHIEVEMENT UNLOCKED BEFORE YOU WERE BORN', W / 2, 366);
+  ctx.fillText('— ACHIEVEMENT UNLOCKED BEFORE YOU WERE BORN', 268, 368, 405);
 
   // Seal
   ctx.strokeStyle = '#b7374a';
   ctx.lineWidth = 5;
   ctx.beginPath();
-  ctx.arc(548, 372, 42, 0, Math.PI * 2);
+  ctx.arc(542, 368, 40, 0, Math.PI * 2);
   ctx.stroke();
   ctx.fillStyle = '#b7374a';
-  ctx.font = '900 15px Georgia, serif';
-  ctx.fillText('TOPPER', 548, 368);
+  ctx.font = '900 14px Georgia, serif';
+  ctx.fillText('TOPPER', 542, 364, 70);
   ctx.font = '700 11px Georgia, serif';
-  ctx.fillText('CERTIFIED', 548, 386);
+  ctx.fillText('CERTIFIED', 542, 382, 70);
   // ribbon
   ctx.fillStyle = '#b7374a';
   ctx.beginPath();
-  ctx.moveTo(532, 412);
-  ctx.lineTo(548, 432);
-  ctx.lineTo(564, 412);
+  ctx.moveTo(526, 406);
+  ctx.lineTo(542, 426);
+  ctx.lineTo(558, 406);
   ctx.closePath();
   ctx.fill();
 
@@ -429,9 +429,9 @@ export function familyPhotoTexture() {
     ctx.textAlign = 'center';
     ctx.fillText(text, x, baseY + 42 * s);
   };
-  person(160, 365, 1.0, '#0e7c74', '#c98a5e', '#201613', 'Papa ji');
-  person(320, 380, 1.06, '#f2a93b', '#c58257', '#1c1310', 'Mummy ji');
-  person(478, 362, 0.96, '#355c9c', '#d49a6e', '#1d1512', 'Sharma ji ka beta');
+  person(160, 344, 0.98, '#0e7c74', '#c98a5e', '#201613', 'Papa ji');
+  person(320, 352, 1.02, '#f2a93b', '#c58257', '#1c1310', 'Mummy ji');
+  person(478, 344, 0.94, '#355c9c', '#d49a6e', '#1d1512', 'Sharma ji ka beta');
   // "topper" trophy for the son
   ctx.fillStyle = '#ffd36a';
   ctx.beginPath();
@@ -445,12 +445,12 @@ export function familyPhotoTexture() {
   ctx.fill();
 
   // bottom caption strip
-  ctx.fillStyle = 'rgba(25, 14, 18, 0.75)';
+  ctx.fillStyle = 'rgba(25, 14, 18, 0.8)';
   ctx.fillRect(0, H - 54, W, 54);
   ctx.fillStyle = '#ffe4b0';
-  ctx.font = '700 24px Georgia, serif';
+  ctx.font = '700 18px Georgia, serif';
   ctx.textAlign = 'center';
-  ctx.fillText('SHARMA PARIVAAR  •  DIWALI 2025  •  “WE ARE SO BLESSED”', W / 2, H - 19);
+  ctx.fillText('SHARMA PARIVAAR  •  DIWALI 2025  •  “WE ARE SO BLESSED”', W / 2, H - 20, 590);
   return finish(canvas);
 }
 
@@ -639,14 +639,14 @@ export function promptPosterTexture() {
   ctx.strokeRect(16, 16, 480, 352);
   ctx.fillStyle = '#2a1a15';
   ctx.textAlign = 'center';
-  ctx.font = '900 52px Arial, sans-serif';
-  ctx.fillText('TONIGHT’S MENU', 256, 102);
-  ctx.font = '700 32px Georgia, serif';
-  ctx.fillText('1. Beta, kitna package hai?', 256, 174);
-  ctx.fillText('2. Beta, shaadi kab karoge?', 256, 228);
-  ctx.fillText('3. Sharma ji ka beta dekho!', 256, 282);
+  ctx.font = '900 44px Arial, sans-serif';
+  ctx.fillText('TONIGHT’S MENU', 256, 98, 420);
+  ctx.font = '700 27px Georgia, serif';
+  ctx.fillText('1. Beta, kitna package hai?', 256, 170, 420);
+  ctx.fillText('2. Beta, shaadi kab karoge?', 256, 224, 420);
+  ctx.fillText('3. Sharma ji ka beta dekho!', 256, 278, 420);
   ctx.fillStyle = '#7a2234';
-  ctx.font = 'italic 700 28px Georgia, serif';
-  ctx.fillText('(Dinner served after the interrogation)', 256, 340);
+  ctx.font = 'italic 700 20px Georgia, serif';
+  ctx.fillText('(Dinner served after the interrogation)', 256, 336, 420);
   return finish(canvas);
 }
