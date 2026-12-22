@@ -553,8 +553,8 @@ function dressSaree(group, look) {
     [0.11, 1.42],
   ];
   add(group, lathe(blouseProfile, blouse, 0.8, 32), [0, 0, 0]);
-  // Neckline.
-  add(group, sphere(0.076, skin, 16, 12), [0, 1.402, 0.142], [0, 0, 0], [1.02, 0.7, 0.46]);
+  // Neck base seated cleanly into the collar (no forward blob).
+  add(group, sphere(0.078, skin, 16, 12), [0, 1.41, 0.015], [0, 0, 0], [1.0, 0.62, 0.9]);
 
   // Front pallu: from the left hip, across the chest, over the right shoulder.
   const palluFn = (u, v) => {
@@ -565,31 +565,39 @@ function dressSaree(group, look) {
     const py = 0.57;
     const x = cx + px * halfW * u;
     const y = cy + py * halfW * u;
-    const drape = 0.02 * Math.sin(v * Math.PI);
-    const fold = 0.0055 * Math.cos(u * Math.PI * 2.3 + v * 1.8);
-    return [x, y, frontZ(blouseProfile, y, x, 0.8, 0.018 + drape + fold)];
+    const drape = 0.022 * Math.sin(v * Math.PI);
+    const fold = 0.005 * Math.cos(u * Math.PI * 2.3 + v * 1.8);
+    return [x, y, frontZ(blouseProfile, y, x, 0.8, 0.03 + drape + fold)];
   };
   ribbon(group, palluFn, outfit, 10, 30);
-  ribbonEdge(group, palluFn, -1, gold, 0.0115, 22, 0.005);
-  ribbonEdge(group, palluFn, 1, gold, 0.0115, 22, 0.005);
+  ribbonEdge(group, palluFn, -1, gold, 0.0115, 22, 0.008);
+  ribbonEdge(group, palluFn, 1, gold, 0.0115, 22, 0.008);
   // Woven gold bootis down the pallu.
   for (let i = 0; i < 5; i += 1) {
     const v = 0.16 + i * 0.15;
     const [x, y, z] = palluFn(0.28, v);
-    add(group, sphere(0.0125, gold, 8, 6), [x, y, z + 0.011], [0, 0, 0], [1, 1, 0.35], false);
+    add(group, sphere(0.0125, gold, 8, 6), [x, y, z + 0.012], [0, 0, 0], [1, 1, 0.35], false);
   }
   // The pallu folded over the right shoulder.
   add(group, sphere(0.1, outfit, 20, 14), [0.176, 1.402, 0.0], [0.12, 0, 0], [0.7, 0.42, 1.55]);
 
-  // Mangalsutra: gold arc, black beads, red pendant.
-  add(group, torus(0.108, 0.0095, gold, Math.PI, 6, 24), [0, 1.398, 0.19], [0.16, 0, Math.PI], [1, 0.92, 1]);
+  // Mangalsutra: curved cleanly outside the blouse surface so it never clips.
   const beadMat = mat(0x1c1512, { roughness: 0.4 });
-  for (let i = -2; i <= 2; i += 1) {
-    const x = i * 0.027;
-    const y = 1.303 + Math.abs(i) * 0.004;
-    add(group, sphere(0.0095, beadMat, 8, 6), [x, y, frontZ(blouseProfile, y, x, 0.8, 0.036)]);
+  const chainPts = [];
+  for (let i = 0; i <= 16; i += 1) {
+    const u = (i / 16) * 2 - 1; // -1..1
+    const x = u * 0.115;
+    const y = 1.385 - (1 - u * u) * 0.088;
+    chainPts.push(new THREE.Vector3(x, y, frontZ(blouseProfile, y, x, 0.8, 0.044)));
   }
-  add(group, sphere(0.021, mat(0xa01e34, { roughness: 0.32 }), 12, 10), [0, 1.292, frontZ(blouseProfile, 1.292, 0, 0.8, 0.042)], [0, 0, 0], [1, 1.25, 0.6]);
+  const chainCurve = new THREE.CatmullRomCurve3(chainPts);
+  add(group, new THREE.Mesh(new THREE.TubeGeometry(chainCurve, 22, 0.0075, 6, false), gold), [0, 0, 0], [0, 0, 0], [1, 1, 1], false);
+  for (let i = -2; i <= 2; i += 1) {
+    const x = i * 0.025;
+    const y = 1.302 + Math.abs(i) * 0.004;
+    add(group, sphere(0.009, beadMat, 8, 6), [x, y, frontZ(blouseProfile, y, x, 0.8, 0.048)], [0, 0, 0], [1, 1, 1], false);
+  }
+  add(group, sphere(0.019, mat(0xa01e34, { roughness: 0.32 }), 12, 10), [0, 1.288, frontZ(blouseProfile, 1.288, 0, 0.8, 0.052)], [0, 0, 0], [1, 1.2, 0.55], false);
 
   return { sleeveMat: blouse, cuffMat: null, sleeveRadius: 0.064 };
 }
@@ -793,7 +801,13 @@ export function createRelative(def) {
   else clothInfo = dressHoodie(group, look);
 
   const head = makeHead(look);
-  group.add(head.head);
+  // Pivot the head around the actual neck base (y = 1.46) instead of the floor
+  // origin, so nodding/tilting never swings the head off the neck!
+  const neckPivot = new THREE.Group();
+  neckPivot.position.set(0, 1.46, 0);
+  head.head.position.set(0, -1.46, 0);
+  neckPivot.add(head.head);
+  group.add(neckPivot);
 
   const skin = mat(look.skin, { roughness: 0.64 });
   const gold = mat(0xe6b450, { roughness: 0.28, metalness: 0.55 });
@@ -845,7 +859,8 @@ export function createRelative(def) {
   const npc = {
     id: def.id,
     group,
-    headGroup: head.head,
+    neckPivot,
+    headGroup: neckPivot,
     face: head,
     arms,
     armRigs,
@@ -905,11 +920,12 @@ export function updateRelative(npc, dt, time) {
   const t = time + npc.seed;
   const pose = MOOD_POSES[npc.mood] || MOOD_POSES.neutral;
 
-  // Gentle breathing / weight shift.
-  group.position.y = Math.sin(t * 1.4) * 0.006;
-  face.head.rotation.x = Math.sin(t * 0.9) * 0.018;
-  face.head.rotation.z = Math.sin(t * 0.7) * 0.022 + pose.headTilt * 0.22 * (0.65 + 0.35 * Math.sin(t * 0.5));
-  face.head.position.y = Math.sin(t * 1.1) * 0.004;
+  // Keep feet planted; rotate the head strictly from its neck pivot.
+  const pivot = npc.neckPivot || face.head;
+  group.position.y = 0;
+  pivot.rotation.x = Math.sin(t * 0.9) * 0.014;
+  pivot.rotation.z = Math.sin(t * 0.7) * 0.016 + pose.headTilt * 0.16 * (0.65 + 0.35 * Math.sin(t * 0.5));
+  pivot.position.y = 1.46 + Math.sin(t * 1.1) * 0.0025;
 
   // Natural blinking.
   const blinkPhase = (t * 0.37) % 1;
@@ -932,8 +948,8 @@ export function updateRelative(npc, dt, time) {
     face.mouth.smileBig.visible = false;
     face.mouth.flat.visible = false;
     face.mouth.frown.visible = false;
-    face.head.rotation.x += Math.sin(time * 7.5 + npc.seed) * 0.03;
-    face.head.rotation.z += Math.sin(time * 5.2 + npc.seed) * 0.035;
+    pivot.rotation.x += Math.sin(time * 7.2 + npc.seed) * 0.02;
+    pivot.rotation.z += Math.sin(time * 4.8 + npc.seed) * 0.022;
     // Brows lift and bob a little while speaking.
     face.browL.position.y = 1.79 + pose.browY + 0.012 + Math.sin(time * 8.5 + npc.seed) * 0.007;
     face.browR.position.y = 1.79 + pose.browY + 0.012 + Math.sin(time * 8.5 + npc.seed + 0.7) * 0.007;
