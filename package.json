@@ -1,0 +1,35 @@
+{
+  "name": "beta-kitna-package-hai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Beta, Kitna Package Hai? — a first-person browser game about surviving an Indian family function with your social battery intact.",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "node server.mjs --prod",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "larpathon",
+    "threejs",
+    "game",
+    "ai",
+    "vite"
+  ],
+  "author": "LARPATHON 2026 submission",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@fontsource/bebas-neue": "^5.3.1",
+    "@fontsource/dm-sans": "^5.3.1",
+    "@fontsource/fraunces": "^5.3.2",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.5"
+  }
+}

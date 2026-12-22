@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1c1210" />
+    <meta
+      name="description"
+      content="Beta, Kitna Package Hai? — a first-person browser game about surviving an Indian family function. Dodge the package question, protect your social battery, and maybe even make a warm bond before dinner."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Beta, Kitna Package Hai?" />
+    <meta
+      property="og:description"
+      content="A first-person family-function survival game. 4 interrogators, 1 ally, 1 very good dog. Can you survive until dinner?"
+    />
+    <meta property="og:image" content="/og-cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Beta, Kitna Package Hai?" />
+    <meta
+      name="twitter:description"
+      content="A first-person family-function survival game. Protect your social battery until dinner — and maybe form one warm bond."
+    />
+    <meta name="twitter:image" content="/og-cover.jpg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Beta, Kitna Package Hai? — A Family Function Survival Game</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="First-person view of a family living room"></canvas>
+      <div class="cinema-bars" aria-hidden="true"></div>
+      <div class="vignette" aria-hidden="true"></div>
+      <div id="tag-layer" class="tag-layer" aria-hidden="true"></div>
+
+      <!-- ============================== HUD ============================== -->
+      <div id="hud" class="hud is-hidden">
+        <header class="hud__top">
+          <div class="hud__brand">
+            <span class="brand-seal" aria-hidden="true">B?</span>
+            <div class="hud__brand-text">
+              <span class="hud__kicker">FAMILY FUNCTION · 7:20 PM</span>
+              <strong class="hud__title">Beta, Kitna Package Hai?</strong>
+            </div>
+          </div>
+
+          <div class="timer-card" id="timer-card" aria-label="Time until dinner">
+            <div class="timer-card__row">
+              <span class="timer-card__label">DINNER BELL IN</span>
+              <span class="timer-card__time" id="timer-text">03:30</span>
+            </div>
+            <div class="timer-card__bar"><i id="timer-fill"></i></div>
+          </div>
+
+          <div class="hud__actions">
+            <span id="hud-ai-badge" class="ai-badge ai-badge--small" data-tone="offline">
+              <i></i><span class="ai-badge__text">Checking AI…</span>
+            </span>
+            <button id="fake-call-btn" class="hud-btn" type="button" title="Fake call (F) — once per evening">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l1.7 4.2-2 1.5a12.8 12.8 0 0 0 6.6 6.6l1.5-2L21 15l-.5 2.4c-.2 1.2-1.2 2-2.4 1.9C10.6 18.7 5.3 13.4 4.7 5.9c-.1-1.2.7-2.2 1.9-2.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              <span class="hud-btn__label">Fake call</span>
+              <span id="fake-call-count" class="hud-btn__badge">1</span>
+            </button>
+            <button id="voice-btn" class="hud-btn hud-btn--icon" type="button" title="Voice-over on/off" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18V6L7.2 9.5H4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </button>
+            <button id="mute-btn" class="hud-btn hud-btn--icon" type="button" title="Music &amp; sound on/off" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18V6L7.2 9.5H4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16 9.5 21 14.5M21 9.5 16 14.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </button>
+            <button id="pause-btn" class="hud-btn hud-btn--icon" type="button" title="Pause (Esc / P)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="3.8" height="14" rx="1" fill="currentColor"/><rect x="13.7" y="5" width="3.8" height="14" rx="1" fill="currentColor"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="hud__left">
+          <aside class="panel battery-panel" id="battery-panel">
+            <div class="battery-panel__head">
+              <div>
+                <span class="panel__kicker">SOCIAL BATTERY</span>
+                <strong class="battery-panel__status" id="battery-status">Charged &amp; civil</strong>
+              </div>
+              <span class="battery-panel__value"><b id="battery-value">100</b><small>%</small></span>
+            </div>
+            <div class="battery-panel__track"><i id="battery-fill"></i><span class="battery-panel__notch" style="left: 25%"></span><span class="battery-panel__notch" style="left: 50%"></span><span class="battery-panel__notch" style="left: 75%"></span></div>
+            <p class="battery-panel__hint" id="battery-hint">Hit 0 and you’re hiding in the bathroom till Diwali.</p>
+          </aside>
+
+          <aside class="panel objective-panel">
+            <span class="panel__kicker">TONIGHT’S MISSION</span>
+            <ul id="objective-list" class="objective-list">
+              <li data-objective="survive"><i></i><span>Survive until the dinner bell</span></li>
+              <li data-objective="bond"><i></i><span>Build <b>one warm bond</b> (trust 55+)</span></li>
+              <li data-objective="battery"><i></i><span>Keep your social battery above 0</span></li>
+              <li data-objective="balcony"><i></i><span>Don’t hide on the balcony at dinner time</span></li>
+            </ul>
+            <div class="objective-panel__count"><span>RELATIVES COOLED DOWN</span><b id="resolved-count">0 / 4</b></div>
+          </aside>
+        </div>
+
+        <aside class="panel heat-panel">
+          <header class="heat-panel__head">
+            <div>
+              <span class="panel__kicker">LIVE FROM THE LIVING ROOM</span>
+              <h2>Aunty Heat Map</h2>
+            </div>
+            <span class="heat-panel__legend"><i></i> interest</span>
+          </header>
+          <div id="heat-list" class="heat-list"></div>
+          <p class="heat-panel__note">Cool someone below <b>12</b> and they’ll let you go. Cross <b>92</b> and the whole khandaan gets called in.</p>
+        </aside>
+
+        <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+        <div id="interact-prompt" class="interact-prompt is-hidden">
+          <kbd id="interact-key">E</kbd><span id="interact-prompt-text">Talk to Meera Aunty</span>
+        </div>
+        <div id="look-hint" class="look-hint is-hidden">Click the room to look around</div>
+      </div>
+
+      <div id="crosshair" class="crosshair is-hidden" aria-hidden="true"><i></i></div>
+
+      <!-- ============================ DIALOGUE =========================== -->
+      <section id="dialogue" class="dialogue is-hidden" role="dialog" aria-modal="true" aria-labelledby="dlg-name">
+        <div class="dialogue__panel" id="dialogue-panel">
+          <header class="dialogue__head">
+            <div class="dialogue__who">
+              <div class="avatar" id="dlg-avatar">M</div>
+              <div class="dialogue__who-text">
+                <h2 id="dlg-name">Meera Aunty</h2>
+                <p id="dlg-role">The Package Department</p>
+              </div>
+            </div>
+            <div class="dialogue__meters">
+              <div class="mini-meter mini-meter--heat">
+                <span>INTEREST</span>
+                <div class="mini-meter__track"><i id="dlg-interest-fill"></i></div>
+                <b id="dlg-interest-value">52</b>
+              </div>
+              <div class="mini-meter mini-meter--trust">
+                <span>TRUST</span>
+                <div class="mini-meter__track"><i id="dlg-trust-fill"></i></div>
+                <b id="dlg-trust-value">12</b>
+              </div>
+            </div>
+            <span id="dlg-source" class="source-badge is-hidden" data-tone="offline">offline comedy engine</span>
+          </header>
+
+          <div class="dialogue__thread">
+            <p class="dialogue__player is-hidden" id="dlg-player-line"></p>
+            <div class="dialogue__reply-wrap">
+              <p class="dialogue__reply" id="dlg-reply"></p>
+              <div class="thinking is-hidden" id="dlg-thinking">
+                <span></span><span></span><span></span><em id="dlg-thinking-text">Meera Aunty is thinking…</em>
+              </div>
+            </div>
+            <div id="dlg-deltas" class="deltas" aria-live="polite"></div>
+          </div>
+
+          <div id="quick-replies" class="quick-replies" role="group" aria-label="Quick replies"></div>
+
+          <form id="dialogue-form" class="dialogue__form" autocomplete="off">
+            <label class="sr-only" for="dialogue-input">Say something in your own words</label>
+            <input id="dialogue-input" name="message" type="text" maxlength="240" placeholder="Ya apne words mein bolo… (T)" />
+            <button type="submit" id="dialogue-send" class="btn btn--send">Say it <span>↵</span></button>
+          </form>
+
+          <footer class="dialogue__footer">
+            <span class="dialogue__keyhint"><kbd>1</kbd>–<kbd>4</kbd> quick replies</span>
+            <span class="dialogue__keyhint"><kbd>T</kbd> type your own</span>
+            <span class="dialogue__keyhint dialogue__keyhint--free"><kbd>F</kbd> fake call</span>
+            <button id="step-away-btn" class="link-btn" type="button">Step away <kbd>Esc</kbd></button>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ============================ FAKE CALL ========================== -->
+      <div id="fake-call" class="fake-call is-hidden" aria-live="polite">
+        <div class="fake-call__notch" aria-hidden="true"></div>
+        <p class="fake-call__label">INCOMING CALL</p>
+        <div class="fake-call__avatar" aria-hidden="true">M</div>
+        <h2>Mummy ji</h2>
+        <p class="fake-call__sub">Calling… <span id="fake-call-time">00:05</span></p>
+        <p class="fake-call__script">“Haan Mummy, bas nikal raha hoon. Ghar aa ke call karta hoon!”</p>
+        <p class="fake-call__tip">Everyone suddenly remembered they had other things to do.</p>
+      </div>
+
+      <!-- ============================== PAUSE ============================ -->
+      <div id="pause-overlay" class="overlay overlay--center is-hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+        <div class="card pause-card">
+          <p class="eyebrow">CHAI BREAK</p>
+          <h2 id="pause-title">Function paused.</h2>
+          <p class="pause-card__sub">Relax. The aunties will wait. They’re patient.</p>
+          <div class="pause-card__actions">
+            <button id="resume-btn" class="btn btn--primary" type="button">Back to the function <span>→</span></button>
+            <button id="pause-restart-btn" class="btn btn--ghost" type="button">Restart evening</button>
+            <button id="pause-menu-btn" class="btn btn--ghost" type="button">Quit to menu</button>
+          </div>
+          <div class="pause-card__controls">
+            <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Walk around</span></div>
+            <div><kbd>Mouse</kbd><span>Look around</span></div>
+            <div><kbd>E</kbd><span>Talk / interact</span></div>
+            <div><kbd>1</kbd>–<kbd>4</kbd><span>Quick replies</span></div>
+            <div><kbd>T</kbd><span>Type your own reply</span></div>
+            <div><kbd>F</kbd><span>Fake call (once)</span></div>
+            <div><kbd>Esc</kbd> / <kbd>P</kbd><span>Pause</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =============================== END ============================= -->
+      <section id="end-screen" class="overlay overlay--end is-hidden" role="dialog" aria-modal="true" aria-labelledby="end-title">
+        <div class="end-card">
+          <div id="end-petals" class="end-petals" aria-hidden="true"></div>
+          <p class="eyebrow" id="end-eyebrow">DINNER HAS BEEN SERVED</p>
+          <div id="end-stamp" class="end-stamp" data-tone="win">WIN</div>
+          <h2 id="end-title">You Survived Dinner.</h2>
+          <p id="end-subtitle" class="end-subtitle"></p>
+          <p id="end-desc" class="end-desc"></p>
+          <div id="end-last-words" class="end-last-words is-hidden"></div>
+          <div id="end-stats" class="end-stats"></div>
+          <div class="end-card__actions">
+            <button id="replay-btn" class="btn btn--primary" type="button">Play again <span>↻</span></button>
+            <button id="share-btn" class="btn btn--ghost" type="button">Copy my result</button>
+            <button id="end-menu-btn" class="btn btn--ghost" type="button">Main menu</button>
+          </div>
+          <p class="end-card__foot" id="end-foot">Every family function ends. The memories (and the rishta photos) are forever.</p>
+        </div>
+      </section>
+
+      <!-- ============================== MENU ============================= -->
+      <section id="menu" class="screen menu" aria-label="Main menu">
+        <div class="menu__content">
+          <header class="menu__top">
+            <a class="menu__logo" href="#top" aria-label="Beta, Kitna Package Hai? home">
+              <span class="brand-seal brand-seal--menu" aria-hidden="true">B?</span>
+              <span>Beta, Kitna Package Hai?</span>
+            </a>
+            <div class="menu__top-actions">
+              <span id="menu-ai-badge" class="ai-badge" data-tone="offline"><i></i><span class="ai-badge__text">Checking AI relatives…</span></span>
+              <button id="menu-sound-btn" class="pill-btn" type="button" aria-label="Toggle sound">Sound: on</button>
+            </div>
+          </header>
+
+          <div class="menu__grid" id="top">
+            <div class="menu__hero">
+              <p class="eyebrow"><span class="eyebrow__line"></span> LARPATHON ’26 · FIRST-PERSON FAMILY SURVIVAL</p>
+              <h1 class="menu__title" aria-label="Beta, Kitna Package Hai?">
+                <span>Beta,</span>
+                <span>Kitna</span>
+                <span class="menu__title-accent">Package</span>
+                <span>Hai?</span>
+              </h1>
+              <p class="menu__lede">Aunty ka sawaal. Aapki <em>social battery</em>.<br class="br-wide" /> Dinner tak zinda rehna.</p>
+              <p class="menu__desc">
+                You’re at the family function. Meera Aunty wants your package. Shaadi Uncle wants your wedding date. Sharma Ji wants you to be his son.
+                Walk the room, talk your way out, and protect your social battery until the dinner bell rings.
+              </p>
+              <div class="menu__cta">
+                <button id="start-btn" class="btn btn--primary btn--large" type="button">
+                  Enter the function
+                  <span class="btn__arrow" aria-hidden="true">→</span>
+                </button>
+                <a href="#how" class="btn btn--ghost btn--large">How to survive</a>
+              </div>
+              <div class="menu__meta">
+                <span><i class="dot dot--live"></i> 3D first-person · no download</span>
+                <span><i class="dot dot--marigold"></i> 3½ minute round</span>
+                <span><i class="dot dot--teal"></i> keyboard + touch</span>
+              </div>
+              <p id="menu-best" class="menu__best is-hidden"></p>
+            </div>
+
+            <aside class="invite-card" aria-label="Tonight's guest list">
+              <div class="invite-card__pin" aria-hidden="true"></div>
+              <header class="invite-card__head">
+                <div>
+                  <p class="invite-card__kicker">AAJ KE MEHMAAN</p>
+                  <h2>The Guest List</h2>
+                </div>
+                <span class="invite-card__stamp">DINNER<br />AT 8</span>
+              </header>
+              <div id="menu-cast" class="menu-cast"></div>
+              <footer class="invite-card__foot">
+                <span>4 interrogators</span><span>1 ally</span><span>1 very good dog</span>
+              </footer>
+            </aside>
+          </div>
+
+          <section class="menu__how" id="how" aria-label="How to survive">
+            <div class="menu__how-head">
+              <p class="eyebrow"><span class="eyebrow__line"></span> THE SURVIVAL HANDBOOK</p>
+              <h2>Four ways out of an awkward question.</h2>
+            </div>
+            <div class="tactics-grid">
+              <article class="tactic-card" data-intent="deflect">
+                <span class="tactic-card__no">01</span>
+                <h3>Chai Deflect</h3>
+                <p>Change the subject before the subject changes you. Chai, cricket, tamatar — anything but your package.</p>
+                <span class="tactic-card__tag">LOWERS INTEREST</span>
+              </article>
+              <article class="tactic-card" data-intent="boundary">
+                <span class="tactic-card__no">02</span>
+                <h3>Polite Boundary</h3>
+                <p>Warm, firm, and final: “news aaye toh sabse pehle aapko bataunga.” Keeps your dignity intact.</p>
+                <span class="tactic-card__tag">LOWERS INTEREST + EARNs TRUST</span>
+              </article>
+              <article class="tactic-card" data-intent="redirect">
+                <span class="tactic-card__no">03</span>
+                <h3>Redirect</h3>
+                <p>Make it about them. Ask about Rohan’s CAT prep, Sharma Ji’s advice, or Shaadi Uncle’s car.</p>
+                <span class="tactic-card__tag">BIG INTEREST DROP</span>
+              </article>
+              <article class="tactic-card" data-intent="warm">
+                <span class="tactic-card__no">04</span>
+                <h3>Warm Bond</h3>
+                <p>Compliments and genuine thanks build trust. Reach <b>55 trust</b> with one relative to win.</p>
+                <span class="tactic-card__tag">BUILDS TRUST</span>
+              </article>
+            </div>
+            <div class="survival-strip">
+              <div><span class="survival-strip__icon">⚡</span><p><b>Social battery 0</b> = instant game over. Warm moments and food refill it.</p></div>
+              <div><span class="survival-strip__icon">♥</span><p><b>One warm bond</b> (trust 55+) is required for the best ending.</p></div>
+              <div><span class="survival-strip__icon">☎</span><p><b>Fake call, balcony, samosa &amp; Brownie:</b> one-time recharges. Spend them wisely.</p></div>
+              <div><span class="survival-strip__icon">🌙</span><p><b>Riya</b> can cause one glorious distraction. Hiding on the balcony at dinner = neutral ending.</p></div>
+            </div>
+          </section>
+
+          <footer class="menu__footer">
+            <span>Built for LARPATHON 2026 · Three.js + Vite + serverless AI</span>
+            <span>No external game assets · Sound on recommended · Best in landscape on phones</span>
+          </footer>
+        </div>
+      </section>
+
+      <!-- =========================== TOUCH CONTROLS ====================== -->
+      <div id="touch-controls" class="touch-controls is-hidden" aria-hidden="true">
+        <div id="touch-look" class="touch-look"></div>
+        <div id="touch-stick" class="touch-stick">
+          <span class="touch-stick__label">MOVE</span>
+          <div id="touch-knob" class="touch-stick__knob"></div>
+        </div>
+        <button id="touch-interact" class="touch-interact" type="button" disabled><span id="touch-interact-text">Walk closer</span></button>
+        <p id="touch-help" class="touch-help">Drag right side to look · Tap TALK near someone</p>
+      </div>
+
+      <!-- ============================== LOADING ========================== -->
+      <div id="loading" class="loading" role="status">
+        <div class="loading__inner">
+          <span class="brand-seal brand-seal--menu" aria-hidden="true">B?</span>
+          <p id="loading-text">Warming the samosas…</p>
+          <div class="loading__bar"><i></i></div>
+        </div>
+      </div>
+
+      <noscript>
+        <div class="noscript">This game needs JavaScript. Please enable it and refresh the page.</div>
+      </noscript>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
