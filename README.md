@@ -12,7 +12,7 @@ Walk the living room, admire the cat meme wall frames, pet Brownie the dog, talk
 
 ---
 
-## Demo Video (84 s · live cursor & clicks)
+## Demo Video 
 
 Watch the full walkthrough recorded directly against the live Vercel deployment — showing the menu, **3 game modes**, **How to Survive**, **cat meme wall frames**, **fixed posters**, **live Groq AI reply & warm bond**, **cross-relative Khandaan Gossip (`Overheard:` banner)**, **Riya's distraction**, **petting Brownie**, **fake call from Mom**, **balcony breather**, and **win screen + share card**:
 
@@ -371,29 +371,6 @@ The built game was also verified end-to-end in headed Chrome via Playwright agai
 - **6/6 navigation checks** — drag-to-look fallback, walking through the balcony doorway, sofa collision, timer expiry while walking, replay with a finite camera.
 - **10/10 mobile checks** at 390×844 touch viewport — virtual joystick movement, drag-look, TALK button opening dialogue, quick reply tap, layout staying inside the viewport, exploration controls hidden in dialogue.
 - Visual review of menu, HUD, dialogue, bond, distraction, swarm, fake call, balcony, pause, all endings, live reply and mobile layouts, with no console errors.
-
----
-
-## Deploy to Vercel
-
-1. Push this folder to a new GitHub repository (see below).
-2. In Vercel: **Add New → Project → Import** the repo. `vercel.json` already sets the framework (`vite`), build command (`npm run build`), output directory (`dist`) and the `api/aunty.js` function (15 s max duration).
-3. *(Optional, for live AI)* In **Settings → Environment Variables**, add `GEMINI_API_KEY` (or `OPENAI_API_KEY` / `GROQ_API_KEY` / `OPENROUTER_API_KEY` / `AI_API_KEY` + `AI_BASE_URL`). No `VITE_` prefix — the key stays server-side.
-4. Deploy. Without any environment variables the game is fully playable on the offline comedy engine; the badge will say so honestly.
-5. *(Optional)* After you have your URL, replace the relative `og:image` value in `index.html` with `https://<your-domain>/og-cover.jpg` so social previews show the cover art.
-
-### First push to GitHub
-
-```bash
-# from inside beta-kitna-package-hai/
-git init -b main
-git add .
-git commit -m "Beta, Kitna Package Hai?"
-gh repo create beta-kitna-package-hai --public --source=. --push
-# or: git remote add origin <url> && git push -u origin main
-```
-
-`node_modules/`, `dist/`, and `.env` are git-ignored.
 
 ---
 
