@@ -12,11 +12,14 @@ Walk the living room, admire the cat meme wall frames, pet Brownie the dog, talk
 
 ---
 
-## Demo Video 
+## Demo Video (87 s · with full game audio & voices)
 
-Watch the full walkthrough recorded directly against the live Vercel deployment — showing the menu, **3 game modes**, **How to Survive**, **cat meme wall frames**, **fixed posters**, **live Groq AI reply & warm bond**, **cross-relative Khandaan Gossip (`Overheard:` banner)**, **Riya's distraction**, **petting Brownie**, **fake call from Mom**, **balcony breather**, and **win screen + share card**:
+[![Watch Beta, Kitna Package Hai? Demo Video on YouTube](docs/demo-preview.gif)](https://youtu.be/XGjKSqztqmA)
 
-- **[Watch / download `docs/demo-video.mp4`](docs/demo-video.mp4)** *(1280×720 H.264 MP4, ~9.9 MB, 84.6 s)*
+- **Watch full video with sound on YouTube:** [https://youtu.be/XGjKSqztqmA](https://youtu.be/XGjKSqztqmA)
+- **Raw MP4 in repo:** [`docs/demo-video.mp4`](docs/demo-video.mp4) *(1280×720 H.264 + AAC 48 kHz, 86.9 s)*
+
+Shows the menu, **3 game modes**, **How to Survive**, **cat meme wall frames**, **fixed posters**, **live Groq AI reply & warm bond**, **cross-relative Khandaan Gossip (`Overheard:` banner)**, **Riya's distraction**, **petting Brownie**, **fake call from Mom**, **balcony breather**, and **win screen + share card**.
 
 ---
 
@@ -382,14 +385,6 @@ The built game was also verified end-to-end in headed Chrome via Playwright agai
 - **WebGL 2** is required for the 3D scene; a friendly message is shown if it's unavailable.
 - **Best played on desktop Chrome / Edge / Firefox / Safari.** Mobile portrait and touch work; landscape on a phone is cramped but playable.
 - Artificial bloom is disabled on touch devices and low-core machines to protect the frame rate.
-
----
-
-## Submission kit
-
-- [`DEVPOST.md`](DEVPOST.md) — paste-ready Devpost copy: two-sentence blurb, problem → mechanic → solution table, technical write-up of AI models/APIs, built-with tags and a submission checklist.
-- [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md) — a ~80 second shot list with voiceover, timing, captions and optional recording aids.
-- `docs/screenshots/` — every screenshot used above.
 
 ---
 
