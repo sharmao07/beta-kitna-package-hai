@@ -2355,7 +2355,7 @@ export class Game {
   async copyResult() {
     const r = this.result;
     if (!r) return;
-    const text = `Beta, Kitna Package Hai? (${r.modeLabel})\n${r.grid} · ${r.title} (${r.stamp})\n⚡ ${r.battery}% · ♥ ${r.bonds}/4 bonds · 🍵 ${r.calm}/4 cooled · 🏅 ${r.badgesCount}/6\nhttps://beta-kitna-package-hai.vercel.app`;
+    const text = `Beta, Kitna Package Hai? (${r.modeLabel})\n${r.grid} · ${r.title} (${r.stamp})\n⚡ ${r.battery}% · ♥ ${r.bonds}/4 bonds · 🍵 ${r.calm}/4 cooled · 🏅 ${r.badgesCount}/6\nhttps://www.kitnapackage.live`;
     let copied = false;
     try {
       await navigator.clipboard.writeText(text);

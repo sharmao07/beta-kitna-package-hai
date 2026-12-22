@@ -2,7 +2,7 @@
 
 **A first-person 3D browser game about surviving an Indian family function — one uncomfortable question at a time.**
 
-> **Play live:** [https://beta-kitna-package-hai.vercel.app](https://beta-kitna-package-hai.vercel.app) · Powered by **Live Groq AI (`openai/gpt-oss-120b`)**, **Three.js**, and **Chotu-TTS v0.3** voice-over.
+> **Play live:** [https://www.kitnapackage.live](https://www.kitnapackage.live) · Powered by **Live Groq AI (`openai/gpt-oss-120b`)**, **Three.js**, and **Chotu-TTS v0.3** voice-over.
 
 You're at the family function. Meera Aunty wants your package. Shaadi Uncle wants your wedding date. Sharma Ji wants you to be his son. Dinner is in 3 minutes 30 seconds (or 2:30 in **Shaadi Chaos**!), and your social battery is the only health bar you have.
 
