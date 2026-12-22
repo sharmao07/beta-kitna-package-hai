@@ -54,7 +54,7 @@ export function getProviderConfig(env = process.env) {
         type: 'groq',
         apiKey: env.GROQ_API_KEY,
         baseUrl: 'https://api.groq.com/openai/v1',
-        model: env.GROQ_MODEL || env.AI_MODEL || 'llama-3.3-70b-versatile',
+        model: env.GROQ_MODEL || env.AI_MODEL || 'openai/gpt-oss-120b',
       };
     }
     if (kind === 'openrouter') {
@@ -105,7 +105,8 @@ async function callOpenAICompatible(cfg, prompt) {
       { role: 'user', content: prompt.user },
     ],
     temperature: 0.85,
-    max_tokens: 260,
+    max_tokens: 700,
+    ...(cfg.model.includes('gpt-oss') ? { reasoning_effort: 'low' } : {}),
   };
   const headers = {
     'Content-Type': 'application/json',

@@ -95,7 +95,7 @@ The **intent is always server-authoritative**: the model writes the words, the g
 | --- | --- | --- | --- |
 | Google Gemini | `GEMINI_API_KEY` or `GOOGLE_API_KEY` (+ optional `GEMINI_MODEL`) | `gemini-2.5-flash` | `POST https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent` with `systemInstruction`, `generationConfig.responseMimeType: "application/json"` |
 | OpenAI | `OPENAI_API_KEY` (+ optional `OPENAI_MODEL`, `OPENAI_BASE_URL`) | `gpt-4o-mini` | `POST /v1/chat/completions` (OpenAI-compatible, JSON mode) |
-| Groq | `GROQ_API_KEY` (+ optional `GROQ_MODEL`) | `llama-3.3-70b-versatile` | `POST https://api.groq.com/openai/v1/chat/completions` |
+| Groq | `GROQ_API_KEY` (+ optional `GROQ_MODEL`) | `openai/gpt-oss-120b` | `POST https://api.groq.com/openai/v1/chat/completions` |
 | OpenRouter | `OPENROUTER_API_KEY` (+ optional `OPENROUTER_MODEL`) | `openai/gpt-4o-mini` | `POST https://openrouter.ai/api/v1/chat/completions` (with referer/title headers) |
 | Any OpenAI-compatible endpoint | `AI_API_KEY` + `AI_BASE_URL` (+ optional `AI_MODEL`) | `gpt-4o-mini` | `POST {AI_BASE_URL}/chat/completions` |
 

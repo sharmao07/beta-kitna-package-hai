@@ -81,7 +81,7 @@ cp .env.example .env
 | --- | --- | --- |
 | Google Gemini (free tier) | `GEMINI_API_KEY` (or `GOOGLE_API_KEY`) | `gemini-2.5-flash` |
 | OpenAI | `OPENAI_API_KEY` | `gpt-4o-mini` |
-| Groq | `GROQ_API_KEY` | `llama-3.3-70b-versatile` |
+| Groq | `GROQ_API_KEY` | `openai/gpt-oss-120b` |
 | OpenRouter | `OPENROUTER_API_KEY` | `openai/gpt-4o-mini` |
 | Any OpenAI-compatible endpoint (Ollama, LM Studio, Together…) | `AI_API_KEY` + `AI_BASE_URL` | `gpt-4o-mini` or `AI_MODEL` |
 

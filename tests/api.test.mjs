@@ -164,7 +164,7 @@ test('getProviderConfig resolves each supported provider with sensible defaults'
     type: 'groq',
     apiKey: 'q-1',
     baseUrl: 'https://api.groq.com/openai/v1',
-    model: 'llama-3.3-70b-versatile',
+    model: 'openai/gpt-oss-120b',
   });
   assert.deepEqual(getProviderConfig({ OPENROUTER_API_KEY: 'r-1' }), {
     type: 'openrouter',
